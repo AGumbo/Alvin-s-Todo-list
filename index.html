@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ToDo List">
+<title>Alvin's ToDo List</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%230f766e%22/%3E%3Cpath d=%22M13 52 32 11 51 52%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%229%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M25.5 42 30.5 47 40 35%22 fill=%22none%22 stroke=%22%23fbbf24%22 stroke-width=%225.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<script>(function(){var v="white";try{v=localStorage.getItem("bgTheme")||"white"}catch(e){}document.documentElement.dataset.bg=v==="white"?"white":"legacy"})()</script>
+<link rel="stylesheet" href="styles.css?v=1.28.0">
+</head>
+<body>
+<main>
+  <header class="side">
+    <h1><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="logoGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b7a5e"/><stop offset="1" stop-color="#16a571"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#0f766e"/><path d="M13 52 32 11 51 52" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.5 42 30.5 47 40 35" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-name">Alvin's ToDo List</span></h1>
+    <p class="sub">Plan each day, tick things off, and look back at any date, even a year from now.</p>
+    <div class="tabs"><button class="tab" data-v="goals">Monthly/Yearly Tasks</button><button class="tab on" data-v="plan">Daily Tasks</button><button class="tab" data-v="review">Review</button><button class="tab" data-v="events">Events Scanner</button><button class="tab" data-v="books">Books</button><button class="tab" data-v="manage">Manage</button></div>
+    <div class="bgseg" role="group" aria-label="Look"><small>Look</small><div><button type="button" data-bg-set="white" aria-pressed="true" title="White: everything white"><i></i><span>White</span></button><button type="button" data-bg-set="legacy" aria-pressed="false" title="Legacy colours: dark sidebar, light grey page"><i></i><span>Legacy</span></button></div></div>
+  </header>
+  <div id="banner"></div>
+
+  <div id="welcome" class="panel sect welcome" hidden><h2>Welcome</h2>
+    <ol><li>Type what you need to do today in the box below, then tick it when it is done.</li>
+    <li><b>Monthly/Yearly Tasks</b> is for bigger plans. Move one to a day when you are ready.</li>
+    <li>Put a list in a task's notes. Each line can become a tick-box step.</li>
+    <li>Open <b>Manage</b> to turn on reminders and set a PIN.</li></ol>
+    <div class="row"><button type="button" id="wlSetup">Set up reminders</button><button type="button" class="sec" id="wlDone">Got it</button></div></div>
+  <div class="layout" id="v-plan">
+    <section class="panel">
+      <div class="daybar">
+        <button type="button" class="sec" id="prev" aria-label="Previous day">&#8249;</button>
+        <div class="dayhead"><div id="dayName"></div><div id="dayDate"></div></div>
+        <button type="button" class="sec" id="next" aria-label="Next day">&#8250;</button>
+      </div>
+      <div class="dayctl">
+        <button type="button" class="sec" id="today">Today</button>
+        <input type="date" id="jump" aria-label="Go to a date">
+        <select id="catf" aria-label="Filter by category"></select>
+        <button type="button" class="sec" id="carry" hidden>Carry unfinished to today</button>
+        <span id="count"></span>
+      </div>
+      <div class="prog"><i id="bar" style="width:0"></i></div>
+
+      <form id="add">
+        <input type="text" id="title" placeholder="Add an activity for this day…" required>
+        <div class="row">
+          <div><label for="time">Time (optional)</label><br><input type="time" id="time"></div>
+          <div class="grow" id="nbWrap"><label id="nbLabel">Notes</label>
+            <div id="nb"></div>
+            <div class="nbbar" id="nbBar"><span class="meta" id="nbHint">Press Enter for the next note. Press Enter on an empty line, or Done, when finished.</span><button type="button" class="sec" id="nbDone">Done</button></div>
+            <div class="nbsum" id="nbSum" hidden></div></div>
+        </div>
+        <div class="row">
+          <div><label for="cat">Category</label><br><select id="cat"></select></div>
+          <div><label for="rep">Repeat</label><br><select id="rep"><option value="">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="days">On chosen days of the week</option></select></div>
+        </div>
+        <div class="wdays" id="repDays" hidden></div>
+        <div class="row"><button type="submit">Add activity</button>
+          <select id="tplSel" aria-label="Add from a template"><option value="">Add from template…</option></select>
+          <button type="button" class="pri" id="hi" aria-pressed="false" title="Mark as high priority">&#9873; High priority</button>
+          <button type="button" class="ghost" id="test">Send test email</button><span id="msg" class="meta"></span></div>
+      </form>
+      <div id="readNow"></div>
+      <div id="list"></div>
+      <div class="daynotes">
+        <label for="dayNotes">Notes for the day</label>
+        <textarea id="dayNotes" placeholder="Summary of the day's work: what got done, what's left, things to remember…"></textarea>
+        <div class="meta" id="dnStatus">Saved automatically.</div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <div class="calhead">
+          <button type="button" class="sec" id="mprev" aria-label="Previous month">&#8249;</button>
+          <b id="mtitle"></b>
+          <button type="button" class="sec" id="mnext" aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="legend"><span class="okc">green</span> all done · <span class="soonc">amber</span> still to do · <span class="miss">red</span> missed · dot = day notes</div>
+        <div class="mjump"><label for="mjump">Jump to month</label><input type="month" id="mjump"></div>
+      </div>
+      <div class="panel search">
+        <label for="q">Search every day</label>
+        <input type="text" id="q" placeholder="Find an activity or note…">
+        <div class="res" id="res"></div>
+      </div>
+      <div class="panel" id="daySum" aria-live="polite"></div>
+    </aside>
+  </div>
+  <section id="v-review" class="panel" hidden>
+    <div class="row pager"><button type="button" class="sec" data-rvm="week">Week</button><button type="button" class="sec" data-rvm="month">Month</button>
+      <button type="button" class="sec" id="rvPrev" aria-label="Earlier">&#8249;</button><b id="rvLabel"></b><button type="button" class="sec" id="rvNext" aria-label="Later">&#8250;</button></div>
+    <div id="rv"></div>
+    <div id="readStreak"></div>
+    <div id="streaks"></div>
+  </section>
+  <section id="v-events" class="panel" hidden>
+    <h2 class="flush">Events Scanner</h2>
+    <p class="intro">Reads Kenyan event websites for you: Eventbrite, AllEvents, TicketsKenya, SoldOut Africa, Kenya Tourism Board, ASK, Global Exhibitions Africa and Meetup. Press <b>Attend</b> to put an event on your to-do list on its day. Events you attend are reminded 1 month, 2 weeks, 1 week, 2 days and 1 day before, and on the day, through the reminders you set up in Manage.</p>
+    <div class="row esctl">
+      <label class="rowline"><span>Scan automatically</span><input type="checkbox" id="esOn"></label>
+      <label>Every<select id="esHours"><option value="2">2 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours</option></select></label>
+      <button type="button" id="evScan">Scan now</button><span class="meta" id="esSaved" aria-live="polite"></span>
+    </div>
+    <div id="evResult" class="evresult" aria-live="polite"></div>
+    <div class="evfilters"><input type="search" id="evQ" placeholder="Search events" aria-label="Search events"><select id="evCs" aria-label="Choose a county"></select><select id="evYr" aria-label="Filter by year"></select><select id="evMo" aria-label="Filter by month"><option value="">All months</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><select id="evCat" aria-label="Filter by category"></select><select id="evSt" aria-label="Filter by your answer"><option value="">All events</option><option value="attending">Attending</option><option value="new">No answer yet</option></select></div>
+    <div class="meta" id="evCount"></div>
+    <div id="evList"></div>
+  </section>
+  <section id="v-books" class="panel" hidden>
+    <h2 class="flush">Books I have read</h2>
+    <p class="intro">Note each book you finish, in the month you finished it, and mark the one you are reading now. Finished books are grouped by month, with a count for the month and for the year.</p>
+    <form id="bkForm" class="bkform">
+      <input type="text" id="bkTitle" placeholder="Book title" aria-label="Book title" maxlength="200" required>
+      <input type="text" id="bkAuthor" placeholder="Author (optional)" aria-label="Author" maxlength="120">
+      <label class="bklbl">Status<select id="bkStatus"><option value="read">Finished</option><option value="reading">Reading now</option></select></label>
+      <label class="bklbl" id="bkMonthWrap">Month finished<input type="month" id="bkMonth" required></label>
+      <label class="bklbl">Started (optional)<input type="date" id="bkStart"></label>
+      <label class="bklbl"><span id="bkFinLbl">Finished on (optional)</span><input type="date" id="bkFin"></label>
+      <select id="bkRating" aria-label="Your rating"><option value="0">No rating</option><option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5)</option><option value="4">&#9733;&#9733;&#9733;&#9733; (4)</option><option value="3">&#9733;&#9733;&#9733; (3)</option><option value="2">&#9733;&#9733; (2)</option><option value="1">&#9733; (1)</option></select>
+      <input type="text" id="bkNotes" placeholder="A note or quote (optional)" aria-label="Note" maxlength="1000">
+      <button type="submit" id="bkSave">Add book</button><button type="button" class="sec" id="bkCancel" hidden>Cancel</button>
+    </form>
+    <div id="bkNow"></div>
+    <div class="row bkbar">
+      <div class="row pager"><button type="button" class="sec" id="bkPrev" aria-label="Previous year">&#8249;</button><b id="bkYear" class="yearlbl"></b><button type="button" class="sec" id="bkNext" aria-label="Next year">&#8250;</button></div>
+      <select id="bkShow" aria-label="Show which books"><option value="all">All books</option><option value="reading">Reading now</option><option value="read">Finished</option></select>
+      <input type="search" id="bkQ" placeholder="Search all books" aria-label="Search all books">
+    </div>
+    <div id="bkTotal" class="bktotal"></div>
+    <div id="bkGoal" class="bkgoal"></div>
+    <div id="bkList"></div>
+  </section>
+  <section id="v-goals" hidden>
+    <div class="panel sect">
+      <div class="row pager"><button type="button" class="sec" data-gm="year">Year</button><button type="button" class="sec" data-gm="month">Month</button><button type="button" class="sec" data-gm="week">Week</button>
+        <button type="button" class="sec" id="gPrev" aria-label="Earlier">&#8249;</button><b id="gLabel"></b><button type="button" class="sec" id="gNext" aria-label="Later">&#8250;</button></div>
+      <p class="meta">Park tasks for a month or a year here. When you're ready, move one to a day and it joins that day's list. High priority comes first.</p>
+      <form id="gAdd" class="row"><input type="text" id="gTitle" class="grow" placeholder="Add a task for this period…" required>
+        <select id="gPri" aria-label="Priority"><option value="1">High priority</option><option value="2" selected>Medium</option><option value="3">Low</option></select>
+        <select id="gCat" aria-label="Category"></select><button type="submit">Add</button></form>
+    </div>
+    <div class="panel sect"><div class="row">
+      <input type="text" id="fq" class="grow" placeholder="Search tasks and steps…" aria-label="Search">
+      <details class="more" id="fdet"><summary>Filters</summary><div class="row">
+      <select id="fpri" aria-label="Priority"><option value="">Any priority</option><option value="1">High</option><option value="2">Medium</option><option value="3">Low</option></select>
+      <select id="fst" aria-label="Status"><option value="">Any status</option><option value="open">To do</option><option value="planner">In Daily Tasks</option><option value="overdue">Overdue</option><option value="done">Completed</option></select>
+      <select id="fcat" aria-label="Category"><option value="">Any category</option></select>
+      <input type="date" id="fdate" aria-label="Date" title="Date a note was moved to Daily Tasks"><button type="button" class="sec" id="fclear">Clear</button></div></details></div></div>
+    <div class="panel sect"><h2 id="gHead">Tasks</h2><div id="gOpen"></div></div>
+    <div class="panel sect"><h2>Moved to Daily Tasks</h2><div id="gMoved"></div></div>
+  </section>
+  <section id="v-manage" hidden>
+    <div class="panel sect" id="setupPanel"><h2>Reminders &amp; email</h2>
+      <p class="meta" id="setupState"></p>
+      <form id="setupForm" class="stack">
+        <label>How should reminders reach you?<select id="suMethod"><option value="smtp">Email (Gmail or another provider)</option><option value="mail_app">The Mail app on this Mac</option></select></label>
+        <label>Send reminders to<input type="email" id="suTo" placeholder="you@example.com" autocomplete="email"></label>
+        <div id="suSmtp" class="stack">
+          <label>Your email address (the one that sends)<input type="email" id="suUser" placeholder="you@gmail.com" autocomplete="username"></label>
+          <label>App password<input type="password" id="suPass" autocomplete="new-password"></label>
+          <p class="meta">Gmail needs an App Password, not your normal password: turn on 2-Step Verification, then create one at myaccount.google.com/apppasswords.</p>
+          <details class="more"><summary>Other mail providers</summary><div class="stack"><label>Mail server<input type="text" id="suHost"></label><label>Port<input type="number" id="suPort" min="1" max="65535"></label></div></details></div>
+        <label>Remind me this many minutes before a deadline<input type="text" id="suMins" placeholder="60, 15"></label>
+        <label class="rowline"><span>Also show a notification on this Mac</span><input type="checkbox" id="suMac"></label>
+        <label class="rowline"><span>Let my iPad or phone on the same Wi-Fi use this (needs a PIN)</span><input type="checkbox" id="suNet"></label>
+        <div class="row"><button type="submit">Save</button><button type="button" class="sec" id="suTest">Send a test email</button><span class="meta" id="suMsg"></span></div>
+      </form></div>
+    <div class="panel sect" id="secPanel"><h2>PIN lock</h2><div class="meta" id="pinState"></div>
+      <form id="pinForm" class="row"><input type="password" id="newPin" inputmode="numeric" class="grow" placeholder="New PIN (4 to 12 characters)" minlength="4" maxlength="12" required aria-label="New PIN">
+        <button type="submit">Set PIN</button><button type="button" class="sec" id="pinOff">Turn PIN off</button></form></div>
+    <div class="panel sect"><h2>Categories</h2>
+      <form id="catAdd" class="row"><input type="text" id="catName" placeholder="e.g. Work" required class="grow"><input type="color" id="catColor" value="#2563eb" aria-label="Colour" class="colorpick"><button type="submit">Add category</button></form>
+      <div id="catList"></div></div>
+    <div class="panel sect"><h2>Repeating activities</h2><div id="repList"></div></div>
+    <div class="panel sect"><h2>Archive</h2><div class="meta">Archived activities are hidden from days but never lost.</div><div id="arcList"></div></div>
+    <p id="verLine" class="ver"></p>
+    <div class="panel sect"><h2>Templates</h2><div class="meta">Use "Save as template" on any task, then pick it from "Add from template" on the Daily Tasks tab.</div><div id="tplList"></div></div>
+    <div class="panel sect"><h2>Appearance</h2>
+      <div class="bgseg" role="group" aria-label="Look"><small>Look</small><div><button type="button" data-bg-set="white" aria-pressed="true" title="White: everything white"><i></i><span>White</span></button><button type="button" data-bg-set="legacy" aria-pressed="false" title="Legacy colours: dark sidebar, light grey page"><i></i><span>Legacy</span></button></div></div></div>
+    <div class="panel sect"><h2>Extras</h2>
+      <label class="rowline"><span>When carrying tasks over, leave ticked items behind</span><input type="checkbox" id="setCarry"></label>
+      <div class="rowline"><label for="setRecap">Email me a recap every day at</label><input type="time" id="setRecap"></div>
+      <div class="rowline"><button type="button" class="ghost" id="recapShow">Show recap for the selected day</button><button type="button" class="ghost" id="recapSend">Email it now</button></div>
+      <pre id="recapOut"></pre></div>
+      <div class="panel sect danger" id="clearPanel"><h2>Clear tasks and history</h2>
+      <div class="meta">Deletes every task in Daily Tasks (ticked, archived and repeating ones too) and the task history, which also resets your Review streaks. A backup copy of everything is saved first.</div>
+      <label class="rowline"><span>Also clear my Monthly/Yearly Tasks</span><input type="checkbox" id="clrMonthly"></label>
+      <label class="rowline"><span>Also clear the notes written for each day</span><input type="checkbox" id="clrNotes"></label>
+      <div class="row mt-10"><button type="button" class="clrbtn" id="clrBtn">Clear all tasks and history&hellip;</button></div>
+      <div class="meta mt-8" id="clrMsg" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<div id="toast" hidden role="status"></div>
+<div id="lockscreen" hidden><form class="panel" id="unlock"><h2>Alvin's ToDo List</h2>
+  <p class="meta">Enter your PIN to open the list.</p>
+  <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" aria-label="PIN">
+  <button type="submit" class="block">Unlock</button><div id="lockMsg" class="meta miss mt-8"></div></form></div>
+<script>
+const $=s=>document.querySelector(s);
+if(location.protocol==="file:"){location.replace("http://localhost:8000");}
+function warn(t){const b=$("#banner");b.style.display="block";if(!b.textContent.includes(t))b.textContent=(b.textContent?b.textContent+" ":"")+t;}
+const api=async(u,m="GET",b)=>{
+  try{const r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});if(r.status===401&&u!=="/api/login"){showLock();return {ok:false,error:"auth"};}return await r.json();}
+  catch(e){warn("Can't reach the server. Make sure the app is running, then open http://localhost:8000 (not the index.html file).");return {ok:false,error:"server not reachable"};}
+};
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=s=>s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+const fmtDT=s=>fmt(s.slice(0,10))+" "+s.slice(11,16);
+const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const today=()=>iso(new Date());
+let sel=/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)?location.hash.slice(1):today();
+let month=sel.slice(0,7), tasks=[], dayNotes={}, dnTimer=null, cats=[], repeats=[], repeatsAll=[], catFilter="";
+const live=()=>tasks.filter(t=>!t.archived);
+const catMap=()=>Object.fromEntries(cats.map(c=>[c.name,c.color]));
+
+const bySlot=(a,b)=>(b.priority||0)-(a.priority||0)||(a.time||"99:99").localeCompare(b.time||"99:99")||a.id-b.id;
+const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+
+async function saveDayNotes(day,text){
+  clearTimeout(dnTimer);dnTimer=null;
+  if((dayNotes[day]||"")===text)return;
+  dayNotes[day]=text;
+  const r=await api("/api/daynotes/"+day,"PUT",{notes:text});
+  $("#dnStatus").textContent=r.ok?"Saved.":"Could not save: "+(r.error||"");
+  renderCal();
+}
+function select(day){const ta=$("#dayNotes");if(ta.dataset.day)saveDayNotes(ta.dataset.day,ta.value);sel=day;month=day.slice(0,7);history.replaceState(null,"","#"+day);render();}
+
+const nextDayOf=t=>{const n=shift(t.day,1);return n<today()?today():n};
+const missedOpen=t=>!t.done&&t.missed!==2&&(!!t.missed||(t.day<today()&&(!t.created_at||t.created_at.slice(0,10)<=t.day)));
+function renderDay(){
+  const all=live().filter(t=>t.day===sel).sort(bySlot), done=all.filter(t=>t.done).length;
+  const list=catFilter?all.filter(t=>t.category===catFilter):all, cm=catMap(), past=sel<today();
+  $("#dayName").textContent=DOW[parse(sel).getDay()];
+  $("#dayDate").innerHTML=fmt(sel)+(sel===today()?'<span class="tag">Today</span>':"");
+  $("#jump").value=sel;
+  const ta=$("#dayNotes");
+  if(document.activeElement!==ta||ta.dataset.day!==sel){ta.value=dayNotes[sel]||"";}
+  ta.dataset.day=sel;
+  $("#count").textContent=all.length?`${done} of ${all.length} done`:"";
+  $("#bar").style.width=all.length?(100*done/all.length)+"%":"0";
+  $("#carry").hidden=!(past&&all.some(t=>!t.done));
+  const copts=c0=>`<option value="">No category</option>`+cats.map(c=>`<option value="${esc(c.name)}"${c.name===c0?" selected":""}>${esc(c.name)}</option>`).join("");
+  const und=list.filter(missedOpen);
+  const bulk=und.length>1?`<div class="mdecide mbulk"><span><b>${und.length}</b> missed tasks.</span><button type="button" class="sec" data-mlall>Leave all as missed</button></div>`:"";
+  $("#list").innerHTML=bulk+list.map((t,i)=>{
+    const miss=!t.done&&past;
+    const xmiss=!!t.missed||(!t.done&&past&&(!t.created_at||t.created_at.slice(0,10)<=t.day));
+    const byMe=t.missed_by==="manual",canMk=!t.done&&(byMe||(!xmiss&&t.day<=today()));
+    const mkTip=byMe?`Marked as missed by you. Click to undo`:xmiss?`Not done by midnight on ${fmt(t.day)}${t.done?" (done later)":t.missed===2?" (left as missed)":""}`:canMk?"Click to mark this task as missed":(t.done?"Done":"Marked with an ✕ automatically if it is not done by midnight");
+    const why=xmiss?`<div class="mreason"><label for="why${t.id}">Why was it missed? <span>(optional)</span></label><textarea id="why${t.id}" class="mwhy" data-mwhy="${t.id}" maxlength="1000" placeholder="e.g. the client cancelled, I ran out of time…">${esc(t.missed_reason||"")}</textarea><span class="mwhy-st"></span></div>`:(t.missed_reason?`<div class="mreason ro"><b>Earlier miss:</b> ${esc(t.missed_reason)}</div>`:"");
+    const decide=missedOpen(t)?`<div class="mdecide"><span>Missed on ${fmt(t.day)}.</span><button type="button" data-mnext="${t.id}">Move to next day · ${fmt(nextDayOf(t)).slice(0,5)}</button><button type="button" class="sec" data-mleave="${t.id}">Leave as missed</button></div>`:"";
+    const status=t.done?`<span class="okc">Done${t.done_at?" "+fmtDT(t.done_at):""}</span>`:(miss?'<span class="miss">Not done</span>':"");
+    const moved=t.original_day&&t.original_day!==t.day?`<span>Moved from ${fmt(t.original_day)}</span>`:"";
+    const fromNote=t.note_task_id&&ntasks.some(x=>x.id==t.note_task_id&&x.task_id==t.id);
+    const curRep=(repeats.find(r=>r.id===t.series_id)||{}).freq||"";
+    const curDays=(((repeats.find(r=>r.id===t.series_id)||{}).weekdays)||"").split(",").filter(Boolean).map(Number);
+    const ed=dedit.has(t.id)?`<div class="npanel col dedit"><b>Edit task</b><input type="text" class="de-title" value="${esc(t.title)}" aria-label="Title">
+        <div class="row"><label>Date</label><input type="date" class="de-day" value="${t.day}"><label>Time</label><input type="time" class="de-time" value="${t.time||""}">
+        <select class="de-cat" aria-label="Category">${copts(t.category)}</select><select class="de-pri" aria-label="Priority"><option value="0">Normal</option><option value="1"${t.priority?" selected":""}>High priority</option></select></div>
+        <div class="row"><label>Repeat</label><select class="de-rep" aria-label="Repeat">${[["","Does not repeat"],["daily","Every day"],["weekly","Every week"],["monthly","Every month"],["days","On chosen days of the week"]].map(([v,l])=>`<option value="${v}"${v===curRep?" selected":""}>${l}</option>`).join("")}</select>
+          <span class="meta">Changing this updates the future copies. Past days stay as they are.</span></div>
+        <div class="wdays de-days"${curRep==="days"?"":" hidden"}>${wdChips(curDays)}</div>
+        <textarea class="de-notes" placeholder="Details…">${esc(t.notes)}</textarea>
+        <div class="row"><button type="button" data-dsave="${t.id}">Save</button><button type="button" class="ghost" data-dclose="${t.id}">Cancel</button></div></div>`:"";
+    const chip=t.category?`<span class="chip" style="background:${esc(cm[t.category]||"#66727f")}">${esc(t.category)}</span>`:"";
+    return `<div class="item ${t.done?"done":""} ${t.priority?"hi":""}" data-id="${t.id}">
+      <span class="grab" draggable="true" data-grab title="Drag onto a date in the calendar to reschedule" aria-hidden="true">&#8942;&#8942;</span>
+      <label class="tdn" title="Tick when the whole task is done"><input type="checkbox" class="tdone" aria-label="Mark the whole task done" ${t.done?"checked":""}><span>Done</span></label>
+      <div class="tmiss${xmiss?" on":""}${canMk?" can":""}" role="checkbox" tabindex="${canMk?0:-1}" data-mtoggle="${t.id}" aria-checked="${xmiss}" title="${mkTip}"><span class="xb" aria-hidden="true">${xmiss?"✕":""}</span><span>Missed</span></div>
+      <div class="main"><div class="t"><span class="num" title="Position in this day's list: high priority first, then by time, then by when it was added">${i+1}.</span>${t.priority?'<span class="hitag">&#9873;</span>':""}<input class="ti" value="${esc(t.title)}" aria-label="Activity title"></div>
+        <div class="meta"><input type="time" class="tm" value="${t.time||""}" aria-label="Time"> ${t.created_at?`<span class="added" title="When this task was added">Added ${t.created_at.slice(0,10)===t.day?t.created_at.slice(11,16):fmtDT(t.created_at)}</span>`:""} <input type="date" class="mv" value="${t.day}" aria-label="Move to another day"> <select class="cs" aria-label="Category">${copts(t.category)}</select> ${chip} ${t.series_id?"<span>&#8635; repeats</span>":""} ${fromNote?'<span class="chip chip-accent">From Notes</span>':""} ${status} ${moved}</div>
+        ${decide}${why}${clHTML(t)}${ed}</div>
+      <div class="acts"><button type="button" class="pri ${t.priority?"on":""}" aria-pressed="${t.priority?"true":"false"}" title="Toggle high priority">&#9873; ${t.priority?"High priority":"Priority"}</button>
+      ${t.done?"":`<button class="ghost" type="button" data-back="${t.id}" title="Send it back to your Notes">Back to Notes</button>`}
+      <button class="ghost del" type="button" title="Move to the archive">Archive</button>
+      <button class="ghost" type="button" data-tpl="${t.id}" title="Keep this task and its notes as a reusable template">Save as template</button>
+      <button class="ghost" type="button" data-dedit="${t.id}" title="Edit this task">Edit</button>
+      <button class="ghost" type="button" data-ddel="${t.id}" title="Delete this task permanently">Delete</button></div></div>`;
+  }).join("")||`<div class="empty">${all.length?"No activities in this category.":"Nothing planned for this day yet."}</div>`;
+  lockCards();
+}
+
+function lockCards(){
+  document.querySelectorAll("#list .item").forEach(el=>{
+    if(dedit.has(+el.dataset.id))return;
+    el.classList.add("locked");
+    el.querySelectorAll(".ti,.clt").forEach(i=>i.readOnly=true);
+    el.querySelectorAll(".cltm,.cladd,.clmk,.clbk,.clx").forEach(i=>i.disabled=true);
+    el.querySelectorAll(".clh").forEach(h=>h.draggable=false);
+    const a=el.querySelector(".cladd");if(a)a.placeholder="Press Edit to add or change notes";
+  });
+}
+const LRE=/^(\s*)(?:[-*]\s*)?(?:\[([ xX])\]\s?)?(.*)$/;
+const GSTAMP=/\s\u2039(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})\u203a\s*$/;
+const nline=raw=>{raw=String(raw).replace(GSTAMP,"");const m=LRE.exec(raw),task=m[2]!==undefined;let text=m[3].trim(),time="";
+  if(task){text=text.replace(/\s~\d{1,4}$/,"");   // older notes may still end with a retired "~minutes" marker
+    const x=/\s@(\d{2}:\d{2})$/.exec(text);if(x){time=x[1];text=text.slice(0,x.index).trim();}}
+  return {task,done:/[xX]/.test(m[2]||""),text,time}};
+const mk=(text,done,time)=>`- [${done?"x":" "}] ${text}${time?" @"+time:""}`;
+const clSetAll=(n,v)=>(n||"").split(/\r?\n/).map(l=>{const o=nline(l);return o.task&&o.text?mk(o.text,v,o.time):l}).join("\n");
+function clHTML(t){
+  let n=0,k=0;
+  let num=0;
+  const rows=(t.notes||"").split(/\r?\n/).map((raw,i)=>{const o=nline(raw);if(!o.text)return"";num++;
+    if(o.task){n++;if(o.done)k++;}
+    const lead=o.task?`<input type="checkbox" class="clck" data-li="${i}"${o.done?" checked":""} aria-label="Done: ${esc(o.text)}">`:`<span class="clsp"></span>`;
+    const act=o.task?`<button type="button" class="clbk" data-li="${i}" title="Turn this task back into a plain note (removes its tick box)">&#8617; Back to note</button>`:`<button type="button" class="clmk" data-li="${i}" title="Give this note a tick box so you can mark it done">&#9744; Make it a task</button>`;
+    return `<li class="clrow${o.task?" task":""}${o.done?" d":""}" data-li="${i}"><div class="rowmain"><span class="clh" draggable="true" title="Drag to reorder this note">&#8801;</span>${lead}<span class="cln">${num}.</span><textarea class="clt" rows="1" data-li="${i}" aria-label="Note" spellcheck="false">${esc(o.text)}</textarea>${o.task?"":act}<button type="button" class="ghost clx" data-li="${i}" aria-label="Remove note">&times;</button></div>${o.task?`<div class="rowctl"><input type="time" class="cltm" data-li="${i}" value="${o.time}" title="Start time (you get a reminder)" aria-label="Start time">${act}</div>`:""}</li>`}).join("");
+  return `<div class="cl">${n?`<div class="meta"><span>${k} of ${n} task${n>1?"s":""} done</span><span class="clbar"><i style="width:${100*k/n}%"></i></span></div>`:""}<ul>${rows}</ul><input type="text" class="cladd" placeholder="Add a note and press Enter" aria-label="Add a note"></div>`;
+}
+// notes on a task wrap onto as many lines as they need, so the whole text is always visible
+let clQueued=false;
+function clGrow(el){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px";}
+function clGrowAll(){document.querySelectorAll("textarea.clt").forEach(clGrow);}
+document.addEventListener("input",e=>{const el=e.target;if(el.matches&&el.matches("textarea.clt")){if(/[\r\n]/.test(el.value))el.value=el.value.replace(/\s*[\r\n]+\s*/g," ");clGrow(el);}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("textarea.clt")){e.preventDefault();e.target.blur();}});
+window.addEventListener("resize",clGrowAll);
+new MutationObserver(()=>{if(!clQueued){clQueued=true;requestAnimationFrame(()=>{clQueued=false;clGrowAll();});}}).observe($("#list"),{childList:true,subtree:true});
+let tpls=[];
+let events=[],evBusy=false;
+const evDay=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short"})+" "+fmt(d);
+const COUNTIES=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang\u2019a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+const evF={q:"",cty:"",cat:"",st:"",yr:"",mo:""};
+const evPass=e=>(!evF.yr||e.day.slice(0,4)===evF.yr)&&(!evF.mo||e.day.slice(5,7)===evF.mo)&&(!evF.cty||(e.county||"").toLowerCase().replace("\u2019","'").includes(evF.cty.replace("\u2019","'")))&&(!evF.cat||e.category===evF.cat)&&(!evF.st||(evF.st==="attending"?e.status==="attending":e.status==="new"))&&(!evF.q||(e.title+" "+(e.venue||"")+" "+(e.organizer||"")).toLowerCase().includes(evF.q));
+function evFilterUi(){   // category menu lists the categories found so far
+  const cats=[...new Set(events.map(e=>e.category).filter(Boolean))].sort(),s=$("#evCat");
+  if(s.dataset.k!==cats.join("|")){s.dataset.k=cats.join("|");s.innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");s.value=evF.cat;}
+  const yrs=[...new Set(events.map(e=>e.day.slice(0,4)))].sort(),y=$("#evYr");
+  if(y.dataset.k!==yrs.join("|")){y.dataset.k=yrs.join("|");y.innerHTML='<option value="">All years</option>'+yrs.map(v=>`<option>${v}</option>`).join("");y.value=yrs.includes(evF.yr)?evF.yr:"";}
+}
+$("#evCs").innerHTML='<option value="">All counties</option>'+COUNTIES.map(c=>`<option>${esc(c)}</option>`).join("");
+$("#evQ").oninput=e=>{evF.q=e.target.value.toLowerCase();renderEvents();};
+$("#evCs").onchange=e=>{evF.cty=e.target.value.toLowerCase();renderEvents();};
+$("#evCat").onchange=e=>{evF.cat=e.target.value;renderEvents();};
+$("#evSt").onchange=e=>{evF.st=e.target.value;renderEvents();};
+$("#evYr").onchange=e=>{evF.yr=e.target.value;renderEvents();};
+$("#evMo").onchange=e=>{evF.mo=e.target.value;renderEvents();};
+function evRow(e){
+  const left=e.days_left===0?"Today":e.days_left===1?"Tomorrow":"In "+e.days_left+" days";
+  const act=e.status==="attending"?`<span class="badge done">&#10003; Attending</span><button type="button" class="ghost" data-evr="decline">Not attending</button>`
+    :e.status==="declined"?`<span class="badge">Not attending</span><button type="button" class="ghost" data-evr="attend">Attend instead</button>`
+    :`<button type="button" data-evr="attend">Attend</button><button type="button" class="sec" data-evr="decline">Not attending</button>`;
+  return `<div class="evrow ${e.status}" data-eid="${e.id}">
+    <div class="evtitle">${esc(e.title)}</div>
+    <div class="evwhen"><span class="evdate">${evDay(e.day)}${e.time?" &middot; "+e.time:""}</span><span class="evleft${e.days_left<=7?" soon":""}">${left}</span></div>
+    ${e.venue?`<div class="evline"><span class="evlbl">Where</span>${esc(e.venue)}</div>`:""}
+    ${e.county?`<div class="evline"><span class="evlbl">County</span>${esc(e.county)}</div>`:""}
+    ${e.organizer?`<div class="evline"><span class="evlbl">Organised by</span>${esc(e.organizer)}</div>`:""}
+    <div class="evsrc"><span class="evtag">${esc(e.category||"Event")}${e.source&&e.source.indexOf("kenya:")===0?" · "+esc(e.source.slice(6)):""}</span>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Event page &#8599;</a>`:""}</div>
+    <div class="eva">${act}</div></div>`;
+}
+function renderEvents(){
+  renderDaySum();
+  evFilterUi();const vis=events.filter(evPass),live=vis.filter(e=>e.status!=="declined"),no=vis.filter(e=>e.status==="declined");
+  $("#evCount").textContent=events.length?`${vis.length} of ${events.length} upcoming events · attending ${events.filter(e=>e.status==="attending").length}`:"";
+  $("#evList").innerHTML=(live.length?live.map(evRow).join(""):`<div class="meta">${events.length?"No events match these filters.":"No events yet. Press Scan now."}</div>`)+(no.length?`<details class="sub-details"><summary class="meta">Not attending (${no.length})</summary>${no.map(evRow).join("")}</details>`:"");
+}
+// what the scan is doing now, and what the last scan found
+function renderResult(st){
+  const box=$("#evResult");
+  if(st&&st.running){box.className="evresult run";box.innerHTML=`<span class="spin"></span><b>Scanning for events…</b><div class="meta">${esc(st.step||"Starting…")}</div>`;return;}
+  const r=st&&st.result;
+  if(!r){box.className="evresult";box.innerHTML='<div class="meta">No scan yet. Press Scan now to look for events.</div>';return;}
+  const tail=`Scanned ${fmtDT(r.time)}${st.next_scan?" · next automatic scan "+fmtDT(st.next_scan):""}${r.errors&&r.errors.length?"<br>"+esc(r.errors.join("; ")):""}`;
+  if(!r.total){box.className="evresult none";box.innerHTML=`<b>No events available.</b><div class="meta">${tail}</div>`;return;}
+  box.className="evresult ok";
+  box.innerHTML=`<b>${r.total} event${r.total===1?"":"s"} found</b>${r.new?` <span class="badge inpl">${r.new} new</span>`:""}<div class="meta">${tail}</div>`;
+}
+function evButtons(running){const b=$("#evScan");b.disabled=running;b.textContent=running?"Scanning…":"Scan now";}
+function evPoll(){
+  if(evBusy)return;evBusy=true;
+  const tick=async()=>{
+    const st=await api("/api/events/status");renderResult(st);evButtons(!!st.running);
+    if(st.running)return setTimeout(tick,1200);
+    evBusy=false;await loadEvents();const r=st.result;
+    toast(!r?"Scan finished.":r.total?`Scan finished: ${r.total} event${r.total===1?"":"s"} found${r.new?`, ${r.new} new`:""}.`:"Scan finished: no events available.");
+  };
+  tick();
+}
+async function loadEvents(){
+  const r=await api("/api/events");events=Array.isArray(r)?r:[];renderEvents();
+  const [st,se]=await Promise.all([api("/api/events/status"),api("/api/events/settings")]);
+  renderResult(st);evButtons(!!st.running);
+  if(se&&!se.error&&!$("#v-events").contains(document.activeElement)){$("#esOn").checked=se.enabled;$("#esHours").value=String(se.hours);}
+  if(st.running)evPoll();
+}
+function renderScanner(){loadEvents();}
+function evFlash(t){const el=$("#esSaved");el.textContent=t;clearTimeout(evFlash.t);evFlash.t=setTimeout(()=>{el.textContent="";},2500);}
+async function saveScanner(){
+  const r=await api("/api/events/settings","POST",{enabled:$("#esOn").checked,hours:$("#esHours").value});
+  if(!r.ok){toast(r.error||"Could not save the settings.");return;}
+  evFlash("\u2713 Saved");loadEvents();
+}
+$("#esOn").onchange=saveScanner;$("#esHours").onchange=saveScanner;
+async function evScan(){
+  evButtons(true);renderResult({running:true,step:"Starting…"});
+  const r=await api("/api/events/scan","POST",{});if(!r.ok){evButtons(false);return toast(r.error||"Could not start the scan.");}
+  evPoll();
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-evr]");
+  if(b){const box=b.closest("[data-eid]"),id=box.dataset.eid,ev=events.find(x=>x.id==id),choice=b.dataset.evr;
+    const r=await api(`/api/events/${id}/respond`,"POST",{choice});if(!r.ok)return toast(r.error||"Could not save your answer.");
+    toast(choice==="attend"?`Added "\u2605 ${ev?ev.title:""}" to your Daily Tasks on ${ev?fmt(ev.day):"that day"} at 12:00.`:"Okay, not attending.",choice==="attend"&&ev?[["Open that day",()=>{showView("plan");select(ev.day);}]]:undefined);
+    await load();await loadEvents();return;}
+  if(e.target.closest("#evScan"))evScan();
+});
+setInterval(()=>{if(!$("#v-events").hidden&&!evBusy)loadEvents();},60000);
+// ---------- Books I have read, month by month (and the one I am reading now) ----------
+let books=[],bkEdit=null,bkYear=today().slice(0,4);
+const bkMonthName=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+const bkStars=n=>"\u2605".repeat(n)+"\u2606".repeat(5-n);
+const bkLastDay=m=>iso(new Date(+m.slice(0,4),+m.slice(5,7),0));
+// "Started 14/11/2026 · Finished 20/11/2026"  (for a book being read: the planned finish date, or "Finish date not set")
+const dates=b=>{const p=[];if(b.started)p.push("Started "+fmt(b.started));
+  if(b.status==="reading")p.push(b.finished?"Finish by "+fmt(b.finished):"Finish date not set");else if(b.finished)p.push("Finished "+fmt(b.finished));return p.join(" · ");};
+// bookmarks: the page I am on and the day (newest first, one per day)
+const bkMark=b=>(b.marks&&b.marks[0])||null;
+const wdFmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short"})+" "+fmt(d);
+const markLine=b=>{const m=bkMark(b);return m?`&#128278; Bookmark: page ${m.page} · ${esc(wdFmt(m.day))}`:"";};
+// reading streak: days in a row with a bookmark saved (any book). Today counts once you save today's page.
+const dayBefore=d=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-1);return iso(x);};
+function readStreak(){
+  const days=new Set();books.forEach(b=>(b.marks||[]).forEach(m=>days.add(m.day)));
+  const td=today();let d=days.has(td)?td:days.has(dayBefore(td))?dayBefore(td):null,cur=0;
+  while(d&&days.has(d)){cur++;d=dayBefore(d);}
+  let best=0,run=0,last=null;[...days].sort().forEach(x=>{run=last&&dayBefore(x)===last?run+1:1;best=Math.max(best,run);last=x;});
+  return {cur,best,today:days.has(td),total:days.size};}
+const nDays=n=>n+" day"+(n===1?"":"s");
+const streakLine=()=>{const k=readStreak();if(!k.cur)return k.total?"&#128293; No reading streak right now. Save today's page to start one.":"";
+  return `&#128293; <b>${nDays(k.cur)} in a row</b>${k.today?"":" · save today's page to keep it going"}`;};
+function renderReadStreak(){const box=$("#readStreak");if(!box)return;const k=readStreak();
+  box.innerHTML=`<div class="meta">Reading streak (days in a row you saved a bookmark)</div>`+(k.total?`<div class="rowline"><span>&#128293; Reading</span><b>${k.cur?nDays(k.cur)+" in a row":"No streak right now"}</b></div><div class="meta">Best: ${nDays(k.best)} in a row · ${nDays(k.total)} of reading in all${k.cur&&!k.today?" · save today's page to keep it going":""}</div>`:'<div class="meta">Save a bookmark on the book you are reading (Daily Tasks) to start a reading streak.</div>');}
+// quotes and notes from a book
+const qItem=(q,del=true,book="")=>`<li class="qitem"><div class="qtx">${q.page?`<span class="qpg">p. ${q.page}</span>`:""}${esc(q.text)}</div><div class="qmeta">${book?esc(book)+" · ":""}${q.day?esc(fmt(q.day)):""}${del?` <button type="button" class="ghost" data-qdel="${q.id}" aria-label="Remove this quote or note">Remove</button>`:""}</div></li>`;
+const bkRow=b=>{const rd=b.status==="reading";
+  return `<div class="derow" data-bid="${b.id}"><div class="evtitle">${esc(b.title)}${b.author?` <span class="byline">by ${esc(b.author)}</span>`:""}</div>${dates(b)||rd?`<div class="evline dim">${esc(dates(b))}${rd&&b.started?" · day "+(Math.round((new Date(today()+"T00:00:00")-new Date(b.started+"T00:00:00"))/864e5)+1):""}</div>`:""}${bkMark(b)?`<div class="evline bkmk">${markLine(b)}</div>`:""}${!rd&&b.rating?`<div class="evline" role="img" aria-label="Rated ${b.rating} out of 5">${bkStars(b.rating)}</div>`:""}${b.notes?`<div class="evline">${esc(b.notes)}</div>`:""}${(b.quotes||[]).length?`<details class="bkq"><summary>&#9997;&#65039; ${b.quotes.length} quote${b.quotes.length===1?"":"s"} and notes</summary><ul class="qlist">${b.quotes.map(q=>qItem(q)).join("")}</ul></details>`:""}<div class="eva">${rd?'<button type="button" data-bk="fin">Finished it</button>':""}<button type="button" class="sec" data-bk="edit">Edit</button><button type="button" class="ghost" data-bk="del">Delete</button></div></div>`;};
+function renderBooks(){
+  const reading=books.filter(b=>b.status==="reading"),done=books.filter(b=>b.status!=="reading");
+  const show=$("#bkShow").value;
+  $("#bkNow").hidden=show==="read";$("#bkList").hidden=show==="reading";
+  $("#bkNow").innerHTML=reading.length?`<div class="bknow"><div class="dsh">&#128214; Reading now (${reading.length})</div>${reading.map(bkRow).join("")}</div>`
+    :(show==="reading"?'<div class="bknone">No book is marked as reading right now. Add one above and choose Status: Reading now.</div>':"");
+  const q=$("#bkQ").value.trim().toLowerCase(),inYear=done.filter(b=>b.month.slice(0,4)===bkYear);
+  $("#bkYear").textContent=bkYear;
+  $("#bkTotal").textContent=`${inYear.length} book${inYear.length===1?"":"s"} read in ${bkYear} · ${done.length} in all · ${reading.length} reading now`;
+  const list=q?done.filter(b=>(b.title+" "+b.author+" "+b.notes+" "+(b.quotes||[]).map(x=>x.text).join(" ")).toLowerCase().includes(q)):inYear;
+  const qhits=q?books.flatMap(b=>(b.quotes||[]).filter(x=>x.text.toLowerCase().includes(q)).map(x=>({...x,book:b.title}))):[];
+  renderGoal(inYear.length);
+  const months=[...new Set(list.map(b=>b.month))],cm=today().slice(0,7);
+  if(!q&&bkYear===cm.slice(0,4)&&!months.includes(cm))months.push(cm);
+  months.sort().reverse();
+  $("#bkList").innerHTML=months.length?months.map(m=>{const bs=list.filter(b=>b.month===m);
+    return `<details class="bkmonth" open><summary><b>${esc(bkMonthName(m))}</b> <span class="dim">· ${bs.length} book${bs.length===1?"":"s"}</span></summary>${bs.length?bs.map(bkRow).join(""):'<div class="bknone">None noted yet.</div>'}</details>`;}).join("")
+    :`<div class="bknone">${q?"No finished books match your search.":"No books noted for "+bkYear+" yet. Add the first one above."}</div>`;
+  if(qhits.length)$("#bkList").insertAdjacentHTML("afterbegin",`<div class="bkqhits"><div class="dsh">&#9997;&#65039; Quotes and notes that match (${qhits.length})</div><ul class="qlist">${qhits.map(x=>qItem(x,false,x.book)).join("")}</ul></div>`);
+}
+// yearly reading goal, shown for the year on screen
+let bkGoals={},bkGoalEdit=false;
+async function loadGoals(){const r=await api("/api/book-goals");if(r&&!Array.isArray(r)&&r.ok!==false){bkGoals=r;renderBooks();}}
+function renderGoal(done){
+  const box=$("#bkGoal");if(!box)return;const g=bkGoals[bkYear]||0,cy=today().slice(0,4);
+  if(!g||bkGoalEdit){box.innerHTML=`<form id="bkGoalF" class="bkgoalf"><span>&#127919; Reading goal for ${bkYear}:</span><input type="number" id="bkGoalN" min="1" max="1000" inputmode="numeric" value="${g||""}" placeholder="e.g. 20" aria-label="Number of books"><span>books</span><button type="submit">${g?"Save goal":"Set goal"}</button>${g?'<button type="button" class="sec" data-goal="cancel">Cancel</button><button type="button" class="ghost" data-goal="remove">Remove goal</button>':""}</form>`;return;}
+  const pct=Math.min(100,Math.round(done/g*100));let st;
+  if(done>=g)st=`<b class="ok">Goal reached!</b> &#127881;${done>g?` ${done-g} extra.`:""}`;
+  else if(bkYear<cy)st=`Finished the year with ${done} of ${g}.`;
+  else if(bkYear>cy)st="The year has not started yet.";
+  else{const t=new Date(),y0=new Date(+cy,0,1),y1=new Date(+cy+1,0,1),f=(t-y0)/(y1-y0),exp=g*f,diff=done-exp;
+    const left=12-t.getMonth(),need=(g-done)/left;
+    const bks=n=>n+" book"+(n===1?"":"s");
+    st=diff>=1?`<b class="ok">Ahead</b> by ${bks(Math.floor(diff))}.`:diff>-1?`<b class="ok">On track.</b>`:`<b class="warn">Behind:</b> to be on track you would have read about ${bks(Math.round(exp))} by now.`;
+    st+=` ${bks(g-done)} to go${left===1?" before 31 December.":`, about ${need<1.05?"1 book":(Math.round(need*10)/10)+" books"} a month for the rest of the year.`}`;}
+  box.innerHTML=`<div class="bkgoalv"><div class="bkgoalh"><span>&#127919; Goal for ${bkYear}: <b>${done} of ${g} books</b></span><button type="button" class="ghost" data-goal="edit">Change</button></div><div class="bkbar2" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div><div class="meta">${st}</div></div>`;}
+$("#bkGoal").addEventListener("click",async e=>{const b=e.target.closest("[data-goal]");if(!b)return;const a=b.dataset.goal;
+  if(a==="edit"){bkGoalEdit=true;renderBooks();$("#bkGoalN").focus();}
+  else if(a==="cancel"){bkGoalEdit=false;renderBooks();}
+  else if(a==="remove"){const r=await api("/api/book-goals","POST",{year:bkYear,goal:0});if(!r.ok)return toast(r.error||"Could not remove it.");bkGoalEdit=false;delete bkGoals[bkYear];toast("Goal removed.");renderBooks();}});
+$("#bkGoal").addEventListener("submit",async e=>{e.preventDefault();const n=$("#bkGoalN").value.trim();if(!n)return toast("Type how many books you want to read.");
+  const r=await api("/api/book-goals","POST",{year:bkYear,goal:n});if(!r.ok)return toast(r.error||"Could not save the goal.");
+  bkGoals[bkYear]=+n;bkGoalEdit=false;toast(`Goal saved: ${n} book${+n===1?"":"s"} in ${bkYear}.`);renderBooks();});
+// only a book that is still being read is shown (started by that day); a finished book is not
+const bookOnDay=day=>books.filter(b=>b.status==="reading"&&b.started&&b.started<=day).sort((a,b)=>b.started.localeCompare(a.started));
+// Daily Tasks, right-hand side: the book I am reading, the events on this day, and the ones I am attending
+function renderDaySum(){
+  renderReadNow();renderReadStreak();
+  const box=$("#daySum");if(!box)return;
+  const on=events.filter(e=>e.day===sel).sort((a,b)=>(a.time||"").localeCompare(b.time||"")),going=on.filter(e=>e.status==="attending"),rd=bookOnDay(sel);
+  const other=events.filter(e=>e.status==="attending"&&e.day!==sel).sort((a,b)=>a.day.localeCompare(b.day)||(a.time||"").localeCompare(b.time||""));
+  const sec=(cls,icon,title,n,body)=>`<section class="dsec ${cls}"><div class="dsech"><span>${icon} ${title}</span><span class="dsn">${n}</span></div><div class="dsecb">${body}</div></section>`;
+  const link=e=>e.url?`<div class="dsl"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Event page &#8599;</a></div>`:"";
+  const head=e=>`<div class="dsit">${e.time?`<b>${esc(e.time)}</b> `:""}${esc(e.title)}</div>${e.county?`<div class="dsm">${esc(e.county)} County</div>`:""}`;
+  const evItem=e=>`<div class="dsi${e.status==="declined"?" off":""}" data-eid="${e.id}">${head(e)}${link(e)}<div class="dsb"><button type="button" class="y" data-evr="attend" aria-pressed="${e.status==="attending"}">${e.status==="attending"?"&#10003; ":""}Attending</button><button type="button" class="n" data-evr="decline" aria-pressed="${e.status==="declined"}">Not attending</button></div></div>`;
+  const goItem=e=>`<div class="dsi">${head(e)}${link(e)}</div>`;
+  const book=b=>`<div class="dsi dsib"><div class="dsbt">${esc(b.title)}</div><div class="dsm">${b.author?"by "+esc(b.author)+" · ":""}${esc(dates(b))}</div>${bkMark(b)?`<div class="dsm bkmk">${markLine(b)}</div>`:""}</div>`;
+  const none=t=>`<div class="dsm gap">${t}</div>`;
+  const dayName=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short"})+" "+fmt(d);
+  box.innerHTML=
+    sec("bk","&#128214;","Book I am reading",rd.length,rd.length?rd.map(book).join(""):none('No book marked as reading for this day. <button type="button" class="linkbtn" data-goto="books">Open Books</button>'))+
+    sec("ev","&#128197;","Events on this day",on.length,on.length?on.map(evItem).join(""):none("No events on this day."))+
+    sec("go","&#10003;","Events I am attending",going.length,(going.length?going.map(goItem).join(""):none("You are not attending any events on this day."))+
+      (other.length?`<div class="dsoth"><div class="dsm">Attending on other days (${other.length})</div>${other.map(e=>`<div><button type="button" class="linkbtn" data-gotoday="${e.day}">${dayName(e.day)}</button> ${esc(e.title)}</div>`).join("")}</div>`:""));
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)showView(g.dataset.goto);const d=e.target.closest("[data-gotoday]");if(d)select(d.dataset.gotoday);});
+async function bkFinish(bk){
+  const m=today().slice(0,7);
+  const r=await api("/api/books/"+bk.id,"PUT",{title:bk.title,author:bk.author,month:m,rating:0,notes:bk.notes,status:"read",started:bk.started,finished:today()});
+  if(!r.ok)return toast(r.error||"Could not update it.");
+  bkYear=m.slice(0,4);toast(`Done! "${bk.title}" is now in your books read for ${bkMonthName(m)}. Use Edit in Books to add a rating.`);await loadBooks();await load();
+}
+// Daily Tasks: the book I am reading shows on every day from the day I started it, until I press Done.
+// It holds a bookmark (the page you are on and the day), your reading streak, and quotes and notes from the book.
+function renderReadNow(){
+  const box=$("#readNow");if(!box)return;
+  // keep what is being typed, and which sections are open, when the list redraws (ticking a task redraws the page)
+  const keep={},open={},act=document.activeElement,foc=act&&box.contains(act)&&act.dataset.k?act.dataset.k:"";
+  box.querySelectorAll("[data-k]").forEach(x=>keep[x.dataset.k]=x.value);
+  box.querySelectorAll("details[data-o]").forEach(x=>open[x.dataset.o]=x.open);
+  const td=today(),rd=books.filter(b=>b.status==="reading"&&b.started&&b.started<=sel).sort((a,b)=>b.started.localeCompare(a.started));
+  const sl=streakLine();
+  box.innerHTML=rd.map(b=>{const d=Math.round((new Date(sel+"T00:00:00")-new Date(b.started+"T00:00:00"))/864e5)+1;
+    const ms=b.marks||[],m=ms[0],onDay=ms.find(x=>x.day===sel),qs=b.quotes||[];
+    const hist=ms.map((x,i)=>{const prev=ms[i+1],diff=prev?x.page-prev.page:null;
+      return `<li><span>${esc(wdFmt(x.day))}</span><b>page ${x.page}</b>${diff?`<span class="dim">${diff>0?"+":""}${diff} page${Math.abs(diff)===1?"":"s"}</span>`:"<span></span>"}<button type="button" class="ghost" data-bmdel="${x.id}" aria-label="Remove the bookmark for ${esc(wdFmt(x.day))}">Remove</button></li>`;}).join("");
+    const dflt=sel>td?td:sel;
+    return `<div class="rnow"><div class="rnh">&#128214; Book I am reading</div><div class="rnt">${esc(b.title)}</div><div class="rnm">${b.author?"by "+esc(b.author)+" · ":""}${esc(dates(b))} · day ${d}</div>
+<div class="rnbm"><div class="rnbml">${m?`&#128278; <b>Page ${m.page}</b> · ${esc(wdFmt(m.day))}${m.day===td?" (today)":""}`:"&#128278; No bookmark yet. Type the page you are on and save it."}</div>
+${sl?`<div class="rnstk">${sl}</div>`:""}
+<form class="rnbmf" data-bmf="${b.id}"><label>Page I am on<input type="number" name="page" data-k="p${b.id}" min="1" max="100000" inputmode="numeric" placeholder="${m?m.page:"e.g. 42"}" value="${onDay?onDay.page:""}" required></label><label>Day<input type="date" name="day" data-k="d${b.id}" value="${dflt}" max="${td}" required></label><button type="submit">Save bookmark</button></form>
+<div class="rnbmtip">Saving also ticks that day's Book task.</div>
+${ms.length?`<details class="rnbmh" data-o="h${b.id}"><summary>Reading history (${nDays(ms.length)})</summary><ul>${hist}</ul></details>`:""}
+<details class="rnbmh rnq" data-o="q${b.id}"><summary>&#9997;&#65039; Quotes and notes (${qs.length})</summary>
+<form class="rnqf" data-qf="${b.id}"><label>Page<input type="number" name="page" data-k="qp${b.id}" min="1" max="100000" inputmode="numeric" placeholder="${m?m.page:"optional"}"></label><label class="grow">A line you liked, or a thought<textarea name="text" data-k="qt${b.id}" rows="2" maxlength="2000" placeholder="e.g. Habits are the compound interest of self-improvement." required></textarea></label><button type="submit">Save</button></form>
+${qs.length?`<ul class="qlist">${qs.map(q=>qItem(q)).join("")}</ul>`:'<div class="dsm">Nothing saved yet.</div>'}</details></div>
+<div class="rna"><button type="button" class="rndone" data-rn="${b.id}" aria-label="Done reading ${esc(b.title)}">&#10003; Done</button><span class="rnhint">Press Done when you finish it. It moves to the books you have read this month.</span></div></div>`;}).join("");
+  box.querySelectorAll("[data-k]").forEach(x=>{const v=keep[x.dataset.k];if(v!==undefined&&v!=="")x.value=v;});
+  box.querySelectorAll("details[data-o]").forEach(x=>{if(open[x.dataset.o])x.open=true;});
+  if(foc){const f=box.querySelector(`[data-k="${foc}"]`);if(f)f.focus();}
+}
+async function delQuote(id){const r=await api("/api/quotes/"+id,"DELETE");if(!r.ok)return toast("Could not remove it.");toast("Quote removed.");await refreshBooks();}
+$("#readNow").addEventListener("click",async e=>{
+  const x=e.target.closest("[data-bmdel]");
+  if(x){const r=await api("/api/bookmarks/"+x.dataset.bmdel,"DELETE");if(!r.ok)return toast("Could not remove it.");toast("Bookmark removed.");await refreshBooks();return;}
+  const qd=e.target.closest("[data-qdel]");if(qd){await delQuote(qd.dataset.qdel);return;}
+  const b=e.target.closest("[data-rn]");if(!b)return;const bk=books.find(y=>y.id==b.dataset.rn);if(bk)bkFinish(bk);});
+$("#readNow").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target.closest("form[data-bmf]");
+  if(f){const page=f.page.value.trim(),day=f.day.value;
+    const before=readStreak().cur;
+    const r=await api("/api/books/"+f.dataset.bmf+"/marks","POST",{page,day});
+    if(!r.ok)return toast(r.error||"Could not save the bookmark.");
+    f.page.value="";await refreshBooks();const k=readStreak();
+    toast(`Bookmark saved: page ${page} on ${wdFmt(day)}.${r.ticked?" Book task ticked.":""}${k.cur>before&&k.cur>1?` ${k.cur} days in a row!`:""}`);
+    if(r.ticked)await load();return;}
+  const qf=e.target.closest("form[data-qf]");
+  if(qf){const r=await api("/api/books/"+qf.dataset.qf+"/quotes","POST",{page:qf.page.value.trim(),text:qf.text.value});
+    if(!r.ok)return toast(r.error||"Could not save it.");
+    qf.page.value="";qf.text.value="";toast("Saved to your quotes and notes.");await refreshBooks();}
+});
+async function loadBooks(){const r=await api("/api/books");books=Array.isArray(r)?r:[];renderBooks();renderDaySum();loadGoals();}
+async function refreshBooks(){const r=await api("/api/books");if(Array.isArray(r)){books=r;renderBooks();renderDaySum();}}
+function bkMode(){const r=$("#bkStatus").value==="reading";$("#bkMonthWrap").hidden=r;$("#bkMonth").required=!r;$("#bkFinLbl").textContent=r?"Planned finish (optional)":"Finished on (optional)";}
+$("#bkFin").onchange=()=>{if($("#bkStatus").value==="read"&&$("#bkFin").value)$("#bkMonth").value=$("#bkFin").value.slice(0,7);};
+$("#bkMonth").onchange=()=>{if($("#bkFin").value&&$("#bkFin").value.slice(0,7)!==$("#bkMonth").value)$("#bkFin").value="";};
+$("#bkStatus").onchange=()=>{bkMode();if($("#bkStatus").value==="reading"&&!$("#bkStart").value)$("#bkStart").value=today();};
+function bkReset(month){bkEdit=null;["#bkTitle","#bkAuthor","#bkNotes","#bkStart","#bkFin"].forEach(s=>$(s).value="");$("#bkRating").value="0";$("#bkStatus").value="read";$("#bkMonth").value=month||today().slice(0,7);$("#bkSave").textContent="Add book";$("#bkCancel").hidden=true;bkMode();}
+bkReset();
+$("#bkForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const body={title:$("#bkTitle").value,author:$("#bkAuthor").value,month:$("#bkMonth").value,rating:$("#bkRating").value,notes:$("#bkNotes").value,status:$("#bkStatus").value,started:$("#bkStart").value,finished:$("#bkFin").value};
+  const r=bkEdit?await api("/api/books/"+bkEdit,"PUT",body):await api("/api/books","POST",body);
+  if(!r.ok)return toast(r.error||"Could not save the book.");
+  toast(bkEdit?"Book updated.":body.status==="reading"?"Saved. This is the book you are reading now.":"Added to "+bkMonthName(body.month)+".");
+  if(body.status!=="reading")bkYear=body.month.slice(0,4);
+  bkReset(body.status==="reading"?"":body.month);await loadBooks();await load();$("#bkTitle").focus();
+});
+$("#bkCancel").onclick=()=>bkReset($("#bkMonth").value);
+$("#bkPrev").onclick=()=>{bkYear=String(+bkYear-1);bkGoalEdit=false;renderBooks();};
+$("#bkNext").onclick=()=>{bkYear=String(+bkYear+1);bkGoalEdit=false;renderBooks();};
+$("#bkQ").oninput=renderBooks;$("#bkShow").onchange=renderBooks;
+$("#v-books").addEventListener("click",async e=>{
+  const qd=e.target.closest("[data-qdel]");if(qd){await delQuote(qd.dataset.qdel);return;}
+  const b=e.target.closest("[data-bk]");if(!b)return;
+  const id=b.closest("[data-bid]").dataset.bid,bk=books.find(x=>x.id==id);if(!bk)return;
+  if(b.dataset.bk==="fin"){await bkFinish(bk);return;}
+  if(b.dataset.bk==="edit"){bkEdit=bk.id;$("#bkTitle").value=bk.title;$("#bkAuthor").value=bk.author||"";$("#bkStatus").value=bk.status==="reading"?"reading":"read";$("#bkMonth").value=bk.month||today().slice(0,7);$("#bkStart").value=bk.started||"";$("#bkFin").value=bk.finished||"";$("#bkRating").value=String(bk.rating||0);$("#bkNotes").value=bk.notes||"";
+    bkMode();$("#bkSave").textContent="Save changes";$("#bkCancel").hidden=false;$("#bkTitle").focus();window.scrollTo({top:0,behavior:"smooth"});}
+  else if(confirm(`Delete "${bk.title}" from your list of books?`)){const r=await api("/api/books/"+bk.id,"DELETE");if(!r.ok)return toast("Could not delete it.");if(bkEdit===bk.id)bkReset();toast("Book deleted.");await loadBooks();await load();}
+});
+$("#clrBtn").onclick=async()=>{
+  const extra=[$("#clrMonthly").checked?"your Monthly/Yearly Tasks":"",$("#clrNotes").checked?"your day notes":""].filter(Boolean);
+  if(!confirm("Delete ALL tasks and the task history"+(extra.length?", and "+extra.join(" and "):"")+"?\n\nA backup copy is saved first, but this cannot be undone from inside the app."))return;
+  const r=await api("/api/clear-tasks","POST",{confirm:true,monthly:$("#clrMonthly").checked,daynotes:$("#clrNotes").checked});
+  if(!r.ok)return toast(r.error||"Could not clear the tasks.");
+  $("#clrMsg").textContent="Cleared. A backup copy was saved at: "+r.backup;
+  toast("All tasks and the task history are cleared.");await load();
+};
+// repeat on chosen days of the week (Monday = 0 ... Sunday = 6)
+const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const wdChips=sel=>`<span class="wdlbl">Repeat on</span>`+DN.map((n,i)=>`<label class="wd"><input type="checkbox" value="${i}"${sel.includes(i)?" checked":""}><span>${n}</span></label>`).join("")+`<button type="button" class="wdset" data-wdset="0,1,2,3,4">Mon&ndash;Fri</button><button type="button" class="wdset" data-wdset="5,6">Weekend</button>`;
+const wdRead=el=>el?[...el.querySelectorAll("input[type=checkbox]:checked")].map(x=>+x.value):[];
+$("#repDays").innerHTML=wdChips([]);
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="rep")$("#repDays").hidden=t.value!=="days";
+  else if(t.matches&&t.matches(".de-rep")){const box=t.closest(".dedit").querySelector(".de-days");if(box)box.hidden=t.value!=="days";}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-wdset]");if(!b)return;const set=b.dataset.wdset.split(",");b.closest(".wdays").querySelectorAll("input[type=checkbox]").forEach(x=>{x.checked=set.includes(x.value);});});
+async function refreshEvents(){const r=await api("/api/events");if(Array.isArray(r)){events=r;renderEvents();}}
+// look (White / Legacy): kept as an app setting, and in this browser so it applies before the page draws
+const setBg=v=>{v=v==="white"||!v?"white":"legacy";document.documentElement.dataset.bg=v;try{localStorage.setItem("bgTheme",v)}catch(e){}
+  document.querySelectorAll("[data-bg-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bgSet===v)));};
+setBg(document.documentElement.dataset.bg);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bg-set]");if(!b)return;setBg(b.dataset.bgSet);api("/api/settings","POST",{key:"bg",val:b.dataset.bgSet});});
+async function renderExtras(){
+  refreshEvents();refreshBooks();
+  const [tp,st,se]=await Promise.all([api("/api/templates"),api("/api/stats"),api("/api/settings")]);
+  if(Array.isArray(tp)){tpls=tp;$("#tplSel").innerHTML='<option value="">Add from template…</option>'+tp.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");
+    $("#tplList").innerHTML=tp.length?tp.map(x=>`<div class="rowline"><b>${esc(x.name)}</b><button type="button" class="ghost" data-tdel="${x.id}">Delete</button></div>`).join(""):'<div class="meta">No templates yet.</div>';}
+  if(st&&st.streaks)$("#streaks").innerHTML=st.streaks.length?'<div class="meta">Streaks on repeating tasks</div>'+st.streaks.map(x=>`<div class="rowline"><span>${esc(x.title)}</span><b>${x.streak} in a row</b></div>`).join(""):'<div class="meta">Streaks appear here once repeating tasks are being finished.</div>';;
+  if(se&&!se.error){$("#welcome").hidden=se.welcome_seen==="1";}
+  const su=await api("/api/setup");
+  if(su&&su.email_method&&!$("#setupForm").contains(document.activeElement)){
+    $("#suMethod").value=su.email_method;$("#suTo").value=su.send_to;$("#suUser").value=su.smtp_username;$("#suHost").value=su.smtp_host||"";$("#suPort").value=su.smtp_port||"";
+    $("#suPass").value="";$("#suPass").placeholder=su.has_password?"Saved. Leave blank to keep it":"Paste your app password";
+    $("#suMins").value=(su.reminders_minutes||[]).join(", ");$("#suMac").checked=su.mac_notifications;$("#suNet").checked=su.allow_network;
+    $("#suSmtp").hidden=su.email_method==="mail_app";
+    $("#setupState").textContent=su.ready?"Email reminders are on.":"Reminders are not set up yet. Fill in the form and press Save.";}
+  if(se&&!se.error){$("#setCarry").checked=se.carry_unfinished==="1";setBg(se.bg);$("#setRecap").value=se.recap_time||"";}
+}
+$("#suMethod").onchange=()=>{$("#suSmtp").hidden=$("#suMethod").value==="mail_app"};
+$("#setupForm").onsubmit=async e=>{e.preventDefault();
+  const mins=$("#suMins").value.split(/[,\s]+/).filter(Boolean).map(Number);
+  const r=await api("/api/setup","POST",{email_method:$("#suMethod").value,send_to:$("#suTo").value,smtp_username:$("#suUser").value,smtp_password:$("#suPass").value,
+    smtp_host:$("#suHost").value,smtp_port:$("#suPort").value,reminders_minutes:mins,mac_notifications:$("#suMac").checked,allow_network:$("#suNet").checked});
+  if(!r.ok)return toast(r.error||"Could not save.");
+  toast(r.ready?"Saved. Reminders are on.":"Saved.");renderExtras();
+  if(r.restart){toast("Sharing changed. The app needs a quick restart.",[["Restart now",async()=>{await api("/api/restart","POST");setTimeout(()=>location.reload(),2500);}]]);}};
+$("#suTest").onclick=async()=>{const r=await api("/api/test-email","POST");$("#suMsg").textContent=r.ok?"Test email sent. Check your inbox.":(r.error||"Could not send.");};
+$("#wlDone").onclick=async()=>{$("#welcome").hidden=true;await api("/api/settings","POST",{key:"welcome_seen",val:"1"});};
+$("#wlSetup").onclick=async()=>{showView("manage");await api("/api/settings","POST",{key:"welcome_seen",val:"1"});$("#welcome").hidden=true;$("#setupPanel").scrollIntoView();};
+let dragI=null;
+document.addEventListener("dragstart",e=>{const h=e.target.closest&&e.target.closest(".clh");if(!h)return;dragI=+h.parentElement.dataset.li;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","note");});
+document.addEventListener("dragover",e=>{if(dragI!==null&&e.target.closest&&e.target.closest(".clrow"))e.preventDefault();});
+document.addEventListener("dragend",()=>{dragI=null});
+document.addEventListener("drop",async e=>{const li=e.target.closest&&e.target.closest(".clrow");if(dragI===null||!li)return;e.preventDefault();
+  const t=tasks.find(y=>y.id==idOf(li)),to=+li.dataset.li,from=dragI;dragI=null;if(!t||from===to)return;
+  const ls=(t.notes||"").split(/\r?\n/),[m]=ls.splice(from,1);ls.splice(to,0,m);await clSave(t,ls);});
+document.addEventListener("paste",async e=>{if(!e.target.classList||!e.target.classList.contains("cladd"))return;
+  const parts=(e.clipboardData||window.clipboardData).getData("text").split(/\r?\n/).map(l=>cleanT(l)).filter(Boolean);
+  if(parts.length<2)return;e.preventDefault();const t=tasks.find(y=>y.id==idOf(e.target));if(!t)return;
+  await clSave(t,(t.notes||"").split(/\r?\n/).filter((l,i,a)=>l.trim()||i<a.length-1).concat(parts));
+  const nx=document.querySelector('[data-id="'+t.id+'"] .cladd');if(nx)nx.focus();});
+document.addEventListener("click",async e=>{
+  const sv=e.target.closest("[data-tpl]"),dl=e.target.closest("[data-tdel]");
+  if(sv){const t=tasks.find(y=>y.id==sv.dataset.tpl);if(!t)return;const name=prompt("Name this template:",t.title);if(!name)return;
+    await api("/api/templates","POST",{name,title:t.title,notes:clSetAll(t.notes,false),category:t.category||"",priority:t.priority?1:0});toast(`Saved template "${name}".`);renderExtras();}
+  else if(dl){await api("/api/templates/"+dl.dataset.tdel,"DELETE");renderExtras();}
+  else if(e.target.id==="recapShow"){const r=await api("/api/recap?day="+sel);$("#recapOut").textContent=r.text||"";}
+  else if(e.target.id==="recapSend"){const r=await api("/api/recap/send","POST",{day:sel});toast(r.ok?"Recap sent.":(r.error||"Could not send the recap."));}
+});
+document.addEventListener("change",async e=>{
+  if(e.target.id==="tplSel"){const x=tpls.find(y=>y.id==e.target.value);e.target.value="";if(!x)return;
+    const r=await api("/api/tasks","POST",{title:x.title,notes:x.notes||"",day:sel,priority:x.priority?1:0,category:x.category||"",freq:""});
+    if(r&&r.ok){toast(`Added "${x.title}" from template.`);load();}else toast((r&&r.error)||"Could not add it.");}
+  else if(e.target.id==="setCarry")api("/api/settings","POST",{key:"carry_unfinished",val:e.target.checked?"1":"0"});
+  else if(e.target.id==="setRecap")api("/api/settings","POST",{key:"recap_time",val:e.target.value});
+});
+async function clSave(t,lines){
+  const notes=lines.join("\n"),items=lines.map(nline).filter(o=>o.text&&o.task),all=items.length>0&&items.every(o=>o.done),body={notes};
+  if(items.length){
+    if(all&&!t.done){body.done=1;toast("All tasks in the notes are done. Task marked complete.")}
+    else if(!all&&t.done){body.done=0;toast("Task reopened.")}
+  }
+  await api("/api/tasks/"+t.id,"PUT",body);await load();return body;
+}
+function renderCal(){
+  const [y,m]=month.split("-").map(Number);
+  $("#mtitle").textContent=MON[m-1]+" "+y; $("#mjump").value=month;
+  const g={}; live().forEach(t=>{(g[t.day]=g[t.day]||[]).push(t)});
+  let h=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<div class="dow">${d}</div>`).join("");
+  const off=(new Date(y,m-1,1).getDay()+6)%7, n=new Date(y,m,0).getDate(), td=today();
+  h+=`<div></div>`.repeat(off);
+  for(let d=1;d<=n;d++){
+    const day=`${y}-${pad(m)}-${pad(d)}`, l=g[day]||[], dn=l.filter(t=>t.done).length;
+    let cls="cell"; if(dayNotes[day])cls+=" dn"; if(l.length){cls+=" has "+(dn===l.length?"ok":(day<td?"miss":"open"))}
+    if(day===td)cls+=" tod"; if(day===sel)cls+=" sel";
+    h+=`<button type="button" class="${cls}" data-day="${day}">${d}<small>${l.length?dn+"/"+l.length:"&nbsp;"}</small></button>`;
+  }
+  $("#grid").innerHTML=h;
+}
+
+function renderSearch(){
+  const q=$("#q").value.trim().toLowerCase();
+  if(!q){$("#res").innerHTML="";return;}
+  const r=live().filter(t=>(t.title+" "+(t.notes||"")).toLowerCase().includes(q))
+    .map(t=>({day:t.day,title:t.title,sub:`${fmt(t.day)} · ${t.done?"done":"not done"}${t.priority?" · high priority":""}`}))
+    .concat(Object.entries(dayNotes).filter(([d,n])=>n.toLowerCase().includes(q)).map(([d,n])=>({day:d,title:"Notes for the day",sub:fmt(d)+" · "+n.slice(0,50)})))
+    .sort((a,b)=>b.day.localeCompare(a.day)).slice(0,60);
+  $("#res").innerHTML=r.map(t=>`<button type="button" data-day="${t.day}">${esc(t.title)}<span>${esc(t.sub)}</span></button>`).join("")||'<div class="meta">No matches.</div>';
+}
+
+function render(){renderDay();renderCal();renderSearch();renderDaySum();}
+async function load(){
+  const [r,n,c,p,g,nt,nn]=await Promise.all([api("/api/tasks"),api("/api/daynotes"),api("/api/categories"),api("/api/repeats"),api("/api/goals"),api("/api/ntasks"),api("/api/notices")]);
+  if(Array.isArray(r)){tasks=r;if(n&&!n.error&&!Array.isArray(n)&&n.ok!==false)dayNotes=n;if(Array.isArray(c))cats=c;if(Array.isArray(p)){repeatsAll=p;repeats=p.filter(r=>r.active);}if(Array.isArray(g))goals=g;if(Array.isArray(nt))ntasks=nt;
+    fillCats();render();renderExtras();if(!$("#v-manage").hidden)renderManage();if(!$("#v-goals").hidden)renderGoals();
+    if(Array.isArray(nn)&&nn.length){api("/api/notices/seen","POST",{});toast(nn.map(x=>x.text).join("  "),[["Open Daily Tasks",()=>{showView("plan");select(today())}]]);}if(!$("#v-review").hidden)renderReview();}
+}
+
+$("#prev").onclick=()=>select(shift(sel,-1));
+$("#next").onclick=()=>select(shift(sel,1));
+$("#today").onclick=()=>select(today());
+$("#jump").onchange=e=>{if(e.target.value)select(e.target.value)};
+$("#mprev").onclick=()=>{const[y,m]=month.split("-").map(Number);const d=new Date(y,m-2,1);month=iso(d).slice(0,7);renderCal()};
+$("#mnext").onclick=()=>{const[y,m]=month.split("-").map(Number);const d=new Date(y,m,1);month=iso(d).slice(0,7);renderCal()};
+$("#mjump").onchange=e=>{if(e.target.value){month=e.target.value;renderCal()}};
+$("#q").oninput=renderSearch;
+$("#dayNotes").oninput=e=>{
+  $("#dnStatus").textContent="Typing…";
+  const day=e.target.dataset.day,text=e.target.value;
+  clearTimeout(dnTimer);dnTimer=setTimeout(()=>saveDayNotes(day,text),800);
+};
+$("#dayNotes").onblur=e=>saveDayNotes(e.target.dataset.day,e.target.value);
+document.addEventListener("click",e=>{const c=e.target.closest("[data-day]");if(c)select(c.dataset.day)});
+
+$("#add").onsubmit=async e=>{
+  e.preventDefault();
+  const b={title:$("#title").value,notes:nbText(),time:$("#time").value,day:sel,priority:$("#hi").classList.contains("on")?1:0,category:$("#cat").value,freq:$("#rep").value,weekdays:wdRead($("#repDays"))};
+  if(b.freq==="days"&&!b.weekdays.length)return toast("Choose at least one day of the week.");
+  const rr=await api(b.freq?"/api/repeats":"/api/tasks","POST",b);
+  if(rr&&rr.error)return toast(rr.error);
+  e.target.reset();$("#repDays").hidden=true;setHi(false);nb=[nbNew()];nbDone=false;nbRender();await load();
+};
+const nbNew=(t="")=>({t,k:false,d:false,tm:""});
+let nb=[nbNew()],nbDone=false;
+const nbText=()=>nb.filter(r=>r.t.trim()).map(r=>r.k?mk(r.t.trim(),r.d,r.tm):r.t.trim()).join("\n");
+function nbRender(focusI){
+  const n=nb.filter(r=>r.t.trim()).length;
+  $("#nbBar").hidden=nbDone;$("#nbSum").hidden=!nbDone;
+  if(nbDone)$("#nbSum").innerHTML=`<span class="meta">&#10003; ${n} note${n===1?"":"s"} added. Press Add activity to save.</span> <button type="button" class="ghost" id="nbEdit">Add another note</button>`;
+  $("#nb").innerHTML=nb.map((r,i)=>{
+    const lead=r.k?`<input type="checkbox" class="nbck" data-i="${i}"${r.d?" checked":""} aria-label="Tick when done">`:`<span class="clsp"></span>`;
+    const mkb=`<button type="button" class="nbmk" data-i="${i}" title="${r.k?"Turn this task back into a plain note":"Give this note a tick box and a time"}">${r.k?"&#8617; Back to note":"&#9744; Make it a task"}</button>`;
+    return `<div class="nbrow${r.k?" task":""}${r.d?" d":""}"><div class="rowmain">${lead}<span class="cln">${i+1}.</span><input type="text" class="nbt" data-i="${i}" value="${esc(r.t)}" placeholder="${i?"Next note…":"Type a note, then press Enter for the next one"}" aria-label="Note ${i+1}">${r.k?"":mkb}${nb.length>1?`<button type="button" class="nbx" data-i="${i}" aria-label="Remove note ${i+1}">&times;</button>`:""}</div>${r.k?`<div class="rowctl"><input type="time" class="nbtm" data-i="${i}" value="${r.tm}" title="Start time (you get a reminder)" aria-label="Start time">${mkb}</div>`:""}</div>`}).join("");
+  if(focusI!==undefined){const el=$("#nb").querySelector(`.nbt[data-i="${focusI}"]`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}}
+  nbLock();
+}
+function nbLock(){
+  const off=!$("#title").value.trim();
+  $("#nbWrap").classList.toggle("off",off);
+  $("#nbWrap").querySelectorAll("input,button,select").forEach(el=>el.disabled=off);
+  const f=$("#nb .nbt");if(f&&nb.length===1&&!f.value)f.placeholder=off?"Enter a task above first, then add notes":"Type a note, then press Enter for the next one";
+}
+$("#title").addEventListener("input",nbLock);
+function nbFinish(){nb=nb.filter(r=>r.t.trim());if(!nb.length){nb=[nbNew()];nbRender(0);return;}nbDone=true;nbRender();$("#add button[type=submit]").focus();}
+$("#add").addEventListener("keydown",e=>{const el=e.target;if(!el.classList)return;
+  if(el.classList.contains("nbt")){const i=+el.dataset.i;
+    if(e.key==="Enter"){e.preventDefault();nb[i].t=el.value;
+      if(el.value.trim()){nb.splice(i+1,0,nbNew());nbDone=false;nbRender(i+1);}
+      else if(i===nb.length-1&&nb.length>1)nbFinish();}
+    else if(e.key==="Backspace"&&!el.value&&nb.length>1){e.preventDefault();nb.splice(i,1);nbRender(Math.max(0,i-1));}}
+  else if(e.key==="Enter"&&el.closest&&el.closest(".nbrow")){e.preventDefault();}});
+$("#add").addEventListener("input",e=>{if(e.target.classList.contains("nbt"))nb[+e.target.dataset.i].t=e.target.value;});
+$("#add").addEventListener("change",e=>{const el=e.target,i=+el.dataset.i;if(!el.classList||isNaN(i)||!nb[i])return;
+  if(el.classList.contains("nbck")){nb[i].d=el.checked;nbRender();}
+  else if(el.classList.contains("nbtm")){nb[i].tm=el.value;nbRender();}});
+$("#add").addEventListener("paste",e=>{const el=e.target;if(!el.classList||!el.classList.contains("nbt"))return;
+  const parts=(e.clipboardData||window.clipboardData).getData("text").split(/\r?\n/).map(l=>cleanT(l)).filter(Boolean);if(parts.length<2)return;
+  e.preventDefault();const i=+el.dataset.i;nb.splice(i,1,...parts.map(nbNew));nbRender(i+parts.length-1);});
+$("#add").addEventListener("click",e=>{const b=e.target.closest(".nbmk,.nbx,#nbDone,#nbEdit");if(!b)return;
+  if(b.id==="nbDone")return nbFinish();
+  if(b.id==="nbEdit"){nbDone=false;nb.push(nbNew());nbRender(nb.length-1);return;}
+  const i=+b.dataset.i;
+  if(b.classList.contains("nbmk")){nb[i].k=!nb[i].k;if(!nb[i].k)nb[i].d=false;nbRender(i);}
+  else{nb.splice(i,1);if(!nb.length)nb=[nbNew()];nbRender(Math.max(0,i-1));}});
+nbRender();
+function setHi(on){const b=$("#hi");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);}
+$("#hi").onclick=()=>setHi(!$("#hi").classList.contains("on"));
+const idOf=el=>el.closest("[data-id]").dataset.id;
+document.addEventListener("change",async e=>{
+  const el=e.target;
+  if(el.matches(".clck,.clt,.cltm")){const t=tasks.find(x=>x.id==idOf(el));if(!t)return;const ls=(t.notes||"").split(/\r?\n/),i=+el.dataset.li,o=nline(ls[i]);
+    if(el.matches(".clck"))ls[i]=mk(o.text,el.checked,o.time);else if(el.matches(".cltm"))ls[i]=mk(o.text,o.done,el.value);else{const v=el.value.trim();if(!v)ls.splice(i,1);else ls[i]=o.task?mk(v,o.done,o.time):v;}
+    await clSave(t,ls);return;}
+  if(el.matches(".tdone")){const t=tasks.find(x=>x.id==idOf(el)),b={done:el.checked?1:0};
+    if(t&&(t.notes||"").trim())b.notes=clSetAll(t.notes,el.checked);await api("/api/tasks/"+idOf(el),"PUT",b);}
+  else if(el.matches(".mv")){if(!el.value)return;await api("/api/tasks/"+idOf(el),"PUT",{day:el.value});}
+  else if(el.matches(".tm")) await api("/api/tasks/"+idOf(el),"PUT",{time:el.value});
+  else if(el.matches(".cs")) await api("/api/tasks/"+idOf(el),"PUT",{category:el.value});
+  else if(el.matches(".ti")){if(el.value.trim())await api("/api/tasks/"+idOf(el),"PUT",{title:el.value.trim()});}
+  else return;
+  load();
+});
+document.addEventListener("click",async e=>{
+  const p=e.target.closest(".item .pri");
+  if(p){const id=idOf(p),t=tasks.find(x=>x.id==id);await api("/api/tasks/"+id,"PUT",{priority:t&&t.priority?0:1});load();return;}
+  if(!e.target.classList.contains("del"))return;
+  await api("/api/tasks/"+idOf(e.target),"DELETE");$("#msg").textContent="Archived. Restore it any time from Manage.";load();
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".clmk,.clbk,.clx");if(!b)return;
+  const t=tasks.find(y=>y.id==idOf(b));if(!t)return;const ls=(t.notes||"").split(/\r?\n/),i=+b.dataset.li,o=nline(ls[i]);
+  if(b.matches(".clmk"))ls[i]=mk(o.text,false,o.time);else if(b.matches(".clbk"))ls[i]=o.text;else ls.splice(i,1);
+  await clSave(t,ls);
+});
+document.addEventListener("keydown",async e=>{
+  if(e.key!=="Enter"||!e.target.classList.contains("cladd"))return;e.preventDefault();
+  const v=e.target.value.trim(),t=tasks.find(y=>y.id==idOf(e.target));if(!v||!t)return;
+  await clSave(t,(t.notes||"").split(/\r?\n/).filter((l,i,a)=>l.trim()||i<a.length-1).concat(v));
+  const nx=document.querySelector('[data-id="'+t.id+'"] .cladd');if(nx)nx.focus();
+});
+document.addEventListener("focusout",async e=>{
+  if(!e.target.classList.contains("notes"))return;
+  const id=idOf(e.target), t=tasks.find(x=>x.id==id);
+  if(t&&(t.notes||"")!==e.target.value){t.notes=e.target.value;await api("/api/tasks/"+id,"PUT",{notes:e.target.value});}
+});
+$("#test").onclick=async()=>{
+  $("#msg").textContent="Sending…";
+  const r=await api("/api/test-email","POST");
+  $("#msg").textContent=r.ok?"Sent. Check your inbox.":"Failed: "+r.error;
+};
+function fillCats(){
+  const opts=f=>`<option value="">${f}</option>`+cats.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+  const keep=$("#cat").value;$("#cat").innerHTML=opts("No category");$("#gCat").innerHTML=opts("No category");$("#cat").value=keep;
+  if(catFilter&&!cats.some(c=>c.name===catFilter))catFilter="";
+  $("#catf").innerHTML=opts("All categories");$("#catf").value=catFilter;
+  if(gf.cat&&!cats.some(c=>c.name===gf.cat))gf.cat="";
+  $("#fcat").innerHTML=opts("Any category");$("#fcat").value=gf.cat||"";
+}
+$("#catf").onchange=e=>{catFilter=e.target.value;renderDay()};
+$("#carry").onclick=async()=>{const r=await api("/api/carryover","POST",{from:sel});if(r.ok){select(today());load();}};
+
+function showView(v){["plan","review","events","books","manage","goals"].forEach(k=>$("#v-"+k).hidden=k!==v);
+  document.querySelectorAll(".tab[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="goals")renderGoals();if(v==="review")renderReview();if(v==="manage")renderManage();if(v==="events")renderScanner();if(v==="books")loadBooks();if(v==="plan")clGrowAll();}
+document.querySelectorAll(".tab[data-v]").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+
+function renderManage(){
+  renderPin();
+  $("#catList").innerHTML=cats.map(c=>`<div class="li"><span class="chip" style="background:${esc(c.color)}">${esc(c.name)}</span><span class="grow"></span><button class="ghost" data-delcat="${esc(c.name)}">Remove</button></div>`).join("")||'<div class="meta">No categories yet.</div>';
+  const F={daily:"Every day",weekly:"Every week",monthly:"Every month"};
+  const repLabel=r=>r.freq==="days"?"Every "+(r.weekdays||"").split(",").filter(Boolean).map(n=>DN[+n]).join(", "):F[r.freq];
+  $("#repList").innerHTML=repeatsAll.map(r=>{const on=!!r.active;return `<div class="li${on?"":" stopped"}"><span class="grow"><b>${esc(r.title)}</b>${on?"":' <span class="stoptag">Stopped</span>'}<div class="meta">${repLabel(r)} · from ${fmt(r.start)}${r.due_time?" · "+r.due_time:""}${on?"":" · not repeating"}</div></span><span class="rbtns">${on?`<button class="ghost" data-stop="${r.id}">Stop</button>`:`<button class="rresume" data-resume="${r.id}">Resume</button>`}<button class="ghost rdel" data-delrep="${r.id}">Delete</button></span></div>`;}).join("")||'<div class="meta">None yet. Pick a repeat when you add an activity.</div>';
+  const ar=tasks.filter(t=>t.archived).sort((a,b)=>b.day.localeCompare(a.day));
+  $("#arcList").innerHTML=ar.map(t=>`<div class="li"><span class="grow">${esc(t.title)}<div class="meta">${fmt(t.day)}${t.done?" · was done":""}</div></span><button class="sec" data-restore="${t.id}">Restore</button><button class="ghost" data-purge="${t.id}">Delete forever</button></div>`).join("")||'<div class="meta">Nothing archived.</div>';
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+  if(D.delcat!==undefined){if(!confirm("Remove this category? Activities keep working but lose the label."))return;await api("/api/categories/"+encodeURIComponent(D.delcat),"DELETE");}
+  else if(D.stop){if(!confirm("Stop this repeating activity? Its future unfinished copies are removed and past days are kept. It stays in this list as Stopped, so you can press Resume to start it again."))return;await api("/api/repeats/"+D.stop,"DELETE");}
+  else if(D.delrep){if(!confirm("Delete this repeating activity completely? It and EVERY copy of it are removed, including ticked ones and past days. This cannot be undone."))return;await api("/api/repeats/"+D.delrep+"?delete=1","DELETE");}
+  else if(D.resume){const r=await api("/api/repeats/"+D.resume+"/resume","POST",{});if(!r.ok)return toast(r.error||"Could not resume it.");toast("Repeating again. Its copies are back on your list from today.");}
+  else if(D.restore){await api("/api/tasks/"+D.restore,"PUT",{archived:0});}
+  else if(D.purge){if(!confirm("Delete this activity forever? This cannot be undone."))return;await api("/api/tasks/"+D.purge+"?forever=1","DELETE");}
+  else if(D.gmove!==undefined){const w=b.closest("[data-gid]"),day=w.querySelector(".gd").value,gid=w.dataset.gid,g=goals.find(x=>x.id==gid);if(!day)return;
+    const r=await api("/api/goals/"+gid+"/schedule","POST",{day});
+    if(r.ok)toast(`Moved "${g?g.title:"activity"}" to ${fmt(day)}.`,[["Open day",()=>{showView("plan");select(day)}],["Undo",()=>undoMove(gid)]]);else toast(r.error||"Could not move it.");}
+  else if(D.gundo){await undoMove(D.gundo);return;}
+  else if(D.back){const r=await api("/api/tasks/"+D.back+"/tonotes","POST",{});
+    if(r.ok)toast("Moved back to Monthly/Yearly Tasks.",[["Undo",async()=>{
+      await api("/api/tasks","POST",{title:r.title,notes:r.notes||"",day:r.day,priority:r.priority?1:0,category:r.category||"",freq:""});
+      await load();const g=goals.find(x=>x.id==r.goal_id);
+      if(g){const ls=(g.notes||"").split(/\r?\n/),n=r.added.length;if(ls.slice(-n).join("\n")===r.added.join("\n")){ls.splice(ls.length-n,n);await api("/api/goals/"+g.id,"PUT",{notes:ls.join("\n")});await load();}}
+    }],["Open Monthly/Yearly",()=>showView("goals")]]);else toast(r.error||"Could not move it.");}
+  else if(D.gdel!==undefined){if(!confirm("Delete this note and its tasks? Tasks already in Daily Tasks stay there."))return;await api("/api/goals/"+b.closest("[data-gid]").dataset.gid,"DELETE");}
+  else if(D.gopen){showView("plan");select(D.gopen);return;}
+  else return;
+  await load();renderManage();
+});
+$("#catAdd").onsubmit=async e=>{e.preventDefault();await api("/api/categories","POST",{name:$("#catName").value,color:$("#catColor").value});$("#catName").value="";await load();renderManage();};
+
+let rv={mode:"week",anchor:today()};
+function rvRange(){const a=parse(rv.anchor);
+  if(rv.mode==="month")return [iso(new Date(a.getFullYear(),a.getMonth(),1)),iso(new Date(a.getFullYear(),a.getMonth()+1,0))];
+  const s=shift(rv.anchor,-((a.getDay()+6)%7));return [s,shift(s,6)];}
+document.querySelectorAll("[data-rvm]").forEach(b=>b.onclick=()=>{rv.mode=b.dataset.rvm;renderReview()});
+const rvMove=n=>{const a=parse(rv.anchor);rv.anchor=rv.mode==="week"?shift(rv.anchor,7*n):iso(new Date(a.getFullYear(),a.getMonth()+n,1));renderReview()};
+$("#rvPrev").onclick=()=>rvMove(-1);$("#rvNext").onclick=()=>rvMove(1);
+function renderReview(){
+  const [from,to]=rvRange(),t0=today(),cm=catMap();
+  $("#rvLabel").textContent=fmt(from)+" – "+fmt(to);
+  document.querySelectorAll("[data-rvm]").forEach(b=>b.classList.toggle("on",b.dataset.rvm===rv.mode));
+  const items=live().filter(t=>t.day>=from&&t.day<=to);
+  const done=items.filter(t=>t.done).length,missed=items.filter(t=>!t.done&&t.day<t0).length,open=items.length-done-missed;
+  const days={},byCat={};
+  items.forEach(t=>{(days[t.day]=days[t.day]||[]).push(t);const k=t.category||"No category";byCat[k]=byCat[k]||[0,0];byCat[k][1]++;if(t.done)byCat[k][0]++;});
+  const rows=Object.keys(days).sort().map(d=>({d,n:days[d].filter(t=>t.done).length,total:days[d].length}));
+  const best=rows.filter(r=>r.n>0).sort((a,b)=>b.n-a.n||b.n/b.total-a.n/a.total)[0];
+  const pct=items.length?Math.round(100*done/items.length):0;
+  $("#rv").innerHTML=items.length?`<div class="stats"><div class="stat"><b>${items.length}</b>planned</div><div class="stat"><b>${done}</b>completed (${pct}%)</div><div class="stat"><b>${missed}</b>missed</div><div class="stat"><b>${open}</b>still to do</div></div>`
+   +(best?`<p>Best day: <b>${DOW[parse(best.d).getDay()]} ${fmt(best.d)}</b>, ${best.n} of ${best.total} done.</p>`:"")
+   +`<h3>By day</h3>`+rows.map(r=>`<div class="li"><span class="dayw">${DOW[parse(r.d).getDay()].slice(0,3)} ${fmt(r.d)}</span><div class="bar"><i style="width:${100*r.n/r.total}%"></i></div><span>${r.n}/${r.total}</span></div>`).join("")
+   +`<h3>By category</h3>`+Object.entries(byCat).map(([k,[n,tt]])=>`<div class="li"><span class="chip" style="background:${esc(cm[k]||"#66727f")}">${esc(k)}</span><div class="bar"><i style="width:${100*n/tt}%"></i></div><span>${n}/${tt}</span></div>`).join("")
+   :'<div class="empty">No activities in this period.</div>';
+}
+
+let pinOn=false;
+let isWeb=false;
+function renderPin(){
+  $("#pinState").textContent=pinOn?"PIN lock is ON. Anyone opening the list must enter the PIN. It also locks by itself after 2 minutes without activity and whenever the page is refreshed. Use the Lock button to lock it now.":"PIN lock is OFF. Set a PIN below to protect your list.";
+  $("#pinOff").hidden=!pinOn||isWeb;$("#pinForm button[type=submit]").textContent=pinOn?"Change PIN":"Set PIN";}
+$("#pinForm").onsubmit=async e=>{e.preventDefault();const r=await api("/api/pin","POST",{pin:$("#newPin").value});
+  if(r.ok){pinOn=true;$("#newPin").value="";renderPin();lastAct=0;bump();}else alert(r.error||"Could not set the PIN");};
+$("#pinOff").onclick=async()=>{if(!confirm("Turn the PIN lock off?"))return;const r=await api("/api/pin","POST",{pin:""});if(r.ok){pinOn=false;clearTimeout(idleT);idleT=null;renderPin();}};
+
+let goals=[],gv={mode:"month",y:new Date().getFullYear(),m:new Date().getMonth()+1};
+const gPeriod=()=>gv.mode==="month"?`${gv.y}-${pad(gv.m)}`:gv.mode==="week"?(gv.w=gv.w||mondayOf(today())):String(gv.y);
+const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+const wkLabel=m=>fmt(m).slice(0,5)+" – "+fmt(shift(m,6));
+const weeksOfMonth=p=>{const[y,m]=p.split("-").map(Number),last=iso(new Date(y,m,0));let w=mondayOf(p+"-01"),out=[];while(w<=last){out.push(w);w=shift(w,7);}return out;};
+function openPeriod(scope,per){gv.mode=scope;if(scope==="year")gv.y=+per;else if(scope==="month"){gv.y=+per.slice(0,4);gv.m=+per.slice(5,7);}else gv.w=per;showView("goals");renderGoals();}
+const PN={1:"High priority",2:"Medium",3:"Low"};
+let ntasks=[],gf={q:"",pri:"",st:"",date:"",cat:""},collapsed=new Set(),menu={},gpanel={},lsel={},dedit=new Set();
+const cleanT=s=>(s||"").replace(/^\s*(?:[-*•]\s*)?(?:\[[ xX]?\]\s*)?(?:\d+[.)]\s+)?/,"").trim();
+const lkey=t=>{const f=cleanT(t);return (f.length>120?f.slice(0,120).trimEnd():f).toLowerCase()};
+const PCOL={1:"var(--late)",2:"var(--soon)",3:"var(--mute)"};
+const popts=p=>[1,2,3].map(v=>`<option value="${v}"${v===p?" selected":""}>${PN[v]}</option>`).join("");
+const copts=c0=>`<option value="">No category</option>`+cats.map(c=>`<option value="${esc(c.name)}"${c.name===c0?" selected":""}>${esc(c.name)}</option>`).join("");
+const GMV=/^(.*?)\s*\u279c Daily Tasks (\d{4}-\d{2}-\d{2})$/;
+const gedit=new Set();   // cards that are open for editing
+const gmv=new Set();   // notes whose "Move to Daily Tasks" panel is open ("cardId:lineNumber")
+function gparse(g){
+  return (g.notes||"").split(/\r?\n/).map((raw,i)=>{
+    const sm=GSTAMP.exec(raw.trim()),stamp=sm?sm[1]:"",body=sm?raw.trim().replace(GSTAMP,""):raw;
+    const m=GMV.exec(body.trim());
+    if(m&&m[1].trim()){const dt=tasks.find(x=>x.day===m[2]&&x.title===m[1].trim()&&!x.archived);
+      return {i,kind:"moved",text:m[1].trim(),day:m[2],done:!!(dt&&dt.done),late:!!(dt&&!dt.done&&m[2]<today()),time:"",stamp};}
+    const o=nline(body);return {i,kind:o.task?"task":"note",text:o.text,done:o.done,time:o.time,day:"",late:false,stamp};
+  }).filter(o=>o.text);
+}
+function gstat(g){
+  const L=gparse(g),T=L.filter(o=>o.kind!=="note"),days=L.filter(o=>o.kind==="moved").map(o=>o.day);
+  return {L,nT:T.length,dn:T.filter(o=>o.done).length,open:L.filter(o=>o.kind==="task"&&!o.done).length,
+    planner:L.filter(o=>o.kind==="moved"&&!o.done&&!o.late).length,overdue:L.filter(o=>o.late).length,days,next:days.filter(d=>d>=today()).sort()[0]};
+}
+function gmatch(g){
+  if(gf.pri&&String(g.priority)!==gf.pri)return false;
+  if(gf.cat&&g.category!==gf.cat)return false;
+  const S=gstat(g);
+  if(gf.st&&!({open:S.open>0,planner:S.planner>0,overdue:S.overdue>0,done:S.nT>0&&S.dn===S.nT})[gf.st])return false;
+  if(gf.date&&!S.days.includes(gf.date))return false;
+  if(gf.q&&!(g.title+" "+(g.notes||"")).toLowerCase().includes(gf.q.toLowerCase()))return false;
+  return true;
+}
+function glRow(g,o,num){
+  const lead=o.kind==="task"?`<input type="checkbox" class="glck" data-li="${o.i}"${o.done?" checked":""} aria-label="Tick when done">`:`<span class="clsp"></span>`;
+  const mkb=o.kind==="note"?`<button type="button" class="glmk" data-li="${o.i}" title="Give this note a tick box so you can move it to Daily Tasks">&#9744; Make it a task</button>`:"";
+  let ctl="",panel="";
+  if(o.kind==="task")ctl=`<div class="rowctl">${o.done?"":`<button type="button" class="glmv" data-li="${o.i}" title="Put this task on a day in Daily Tasks">&#10140; Move to Daily Tasks&hellip;</button>`}<button type="button" class="glbk" data-li="${o.i}" title="Turn this task back into a plain note">&#8617; Back to note</button></div>`;
+  if(o.kind==="moved")ctl=`<div class="rowctl"><span class="badge ${o.done?"done":o.late?"late":"inpl"}">${o.done?"Completed in Daily Tasks":o.late?"Overdue in Daily Tasks":"In Daily Tasks"} &middot; ${fmt(o.day)}</span><button type="button" class="sec" data-gopen="${o.day}">Open day</button></div>`;
+  if(o.kind==="task"&&gmv.has(g.id+":"+o.i))panel=`<div class="npanel"><label>Move to Daily Tasks on</label><input type="date" class="glmd" value="${sel}"><button type="button" class="glmok" data-li="${o.i}">Move</button><button type="button" class="sec glq" data-q="today" data-li="${o.i}">Today</button><button type="button" class="sec glq" data-q="tom" data-li="${o.i}">Tomorrow</button><button type="button" class="ghost glcl" data-li="${o.i}">Cancel</button></div>`;
+  return `<li class="clrow${o.kind==="note"?"":" task"}${o.done?" d":""}${o.kind==="moved"?" moved":""}" data-li="${o.i}"><div class="rowmain">${lead}<span class="cln">${num}.</span><textarea class="glt" rows="1" data-li="${o.i}" aria-label="Note"${o.kind==="moved"?" readonly":""}>${esc(o.text)}</textarea>${mkb}<button type="button" class="ghost glx" data-li="${o.i}" aria-label="Remove note">&times;</button></div>${o.stamp?`<div class="gstamp" title="When this note was added">Added ${fmtDT(o.stamp)}</div>`:""}${ctl}${panel}</li>`;
+}
+function noteHtml(g,fa){
+  const per=g.scope==="month"?MON[+g.period.slice(5)-1]+" "+g.period.slice(0,4):g.scope==="week"?"Week of "+wkLabel(g.period):"Year "+g.period;
+  const editing=gedit.has(g.id);
+  const kids=goals.filter(k=>k.parent_id===g.id).sort((a,b)=>a.period.localeCompare(b.period)||a.id-b.id),kd=kids.filter(k=>k.done).length,isWeek=g.scope==="week";
+  const open=!collapsed.has(g.id),S=gstat(g),cc=catMap()[g.category]||"var(--accent)",pv=(S.L[0]||{}).text||"";
+  const summary=`<div class="nsummary" data-gtoggle title="Click to ${open?"collapse":"expand"} this task"><span class="pdot" style="background:${PCOL[g.priority]}"></span><span>${PN[g.priority]}</span>${g.category?`<span class="chip" style="background:${esc(cc)}">${esc(g.category)}</span>`:""}<span class="chip gper-chip" title="The month or year this task was put in">${per}</span>${editing?`<span class="chip chip-accent">Editing</span>`:""}${g.created_at?`<span class="gadded" title="When this task was added">Added ${fmtDT(g.created_at)}</span>`:""}<span>${S.nT?`${S.dn} of ${S.nT} tasks done`:"No tasks yet"}</span>${S.nT?`<span class="mini"><i style="width:${100*S.dn/S.nT}%"></i></span>`:""}${S.overdue?`<span class="od">${S.overdue} overdue</span>`:""}${kids.length?`<span>${kd} of ${kids.length} ${g.scope==="year"?"monthly":"weekly"} tasks done</span>`:""}${S.next?`<span>Next: ${fmt(S.next)}</span>`:""}${!open&&pv?`<span class="npv">${esc(pv)}</span>`:""}</div>`;
+  const gp=gpanel[g.id];let panel="";
+  const brk=g.scope==="year"?"months":g.scope==="month"?"weeks":"";
+  const acts=`<div class="meta nacts">${brk?`<button type="button" class="sec${gp==="break"?" on":""}" data-gpanel="break">Break into ${brk}</button>`:""}${isWeek?"":`<button type="button" class="sec${gp==="whole"?" on":""}" data-gpanel="whole">Move whole task to Daily Tasks</button>`}</div>`;
+  let weekBox="";
+  if(isWeek){
+    const t0=g.moved_to?tasks.find(x=>x.id==g.task_id&&!x.archived):null,thisWk=today()>=g.period&&today()<=shift(g.period,6);
+    const st=g.done?["Done","done"]:t0?(t0.done?["Done in Daily Tasks","done"]:["In Daily Tasks · "+fmt(t0.day),"inpl"]):g.moved_to?["Removed from Daily Tasks","late"]:["Not scheduled yet",""];
+    weekBox=`<div class="npanel wk"><b>This week's plan</b><span class="badge ${st[1]}">${st[0]}</span>${g.done?"":`<label>Handle on</label><input type="date" class="wd" value="${t0?t0.day:(thisWk?today():g.period)}" min="${g.period}" max="${shift(g.period,6)}"><button type="button" data-wsend>${t0?"Change day":"Send to Daily Tasks"}</button><span class="meta">It moves forward each week until you tick Done.</span>`}</div>`;
+  }
+  const kidsHtml=kids.length?`<div class="kids"><b>${g.scope==="year"?"Monthly":"Weekly"} tasks from this task</b>`+kids.map(k=>{
+    const lab=k.scope==="month"?MON[+k.period.slice(5)-1]+" "+k.period.slice(0,4):"Week of "+wkLabel(k.period);
+    const kt=k.moved_to?tasks.find(x=>x.id==k.task_id&&!x.archived):null,st=k.done?"Done":kt?"In Daily Tasks · "+fmt(kt.day):(k.scope==="week"?"Not scheduled":"");
+    return `<div class="li"><input type="checkbox" class="gdone-k" data-kid="${k.id}"${k.done?" checked":""} aria-label="Done"><span class="grow${k.done?" kdone":""}">${esc(k.title)}<div class="meta">${lab}${st?" · "+st:""}</div></span><button type="button" class="sec" data-gopenp="${k.scope}|${k.period}">Open</button></div>`}).join("")+`</div>`:"";
+  if(gp==="break"){
+    const ls=S.L.filter(o=>o.kind!=="moved"),wks=g.scope==="month"?weeksOfMonth(g.period):[],noun=g.scope==="year"?"monthly":"weekly";
+    const opts=g.scope==="year"?Array.from({length:12},(_,m)=>[`${g.period}-${pad(m+1)}`,MON[m]+" "+g.period]):wks.map(w=>[w,"Week of "+wkLabel(w)]);
+    const cur=g.scope==="year"?(today().slice(0,4)===g.period?today().slice(0,7):g.period+"-01"):(wks.includes(mondayOf(today()))?mondayOf(today()):wks[0]);
+    panel=`<div class="npanel col"><b>Break this task into ${brk}</b><div class="meta">Tick notes to break out and/or type a new ${noun} task, pick ${g.scope==="year"?"the month":"the week"}, then create. Repeat for the other ${brk}.</div>`
+      +(ls.length?ls.map(o=>{const dn=kids.some(k=>lkey(k.title)===lkey(o.text));return `<label class="brow${dn?" lmoved":""}"><input type="checkbox" class="bck" data-i="${o.i}"${dn?" disabled":""}><span>${esc(o.text)}</span>${dn?"<em>Already broken out</em>":""}</label>`}).join(""):'<div class="meta">This task has no notes yet. Type a new one below.</div>')
+      +`<input type="text" class="bnew" placeholder="Or type a new ${noun} task…"><div class="row"><label>Put it in</label><select class="bper">${opts.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${l}</option>`).join("")}</select><button type="button" data-bgo>Create ${noun} task</button><button type="button" class="ghost" data-gpanel="close">Close</button></div></div>`;
+  }
+  if(gp==="whole")panel=`<div class="npanel"><label>Move this whole task, with all its notes, to Daily Tasks on</label><input type="date" class="gd" value="${today()}"><button type="button" data-gmove>Move</button><button type="button" class="ghost" data-gpanel="close">Cancel</button></div>`;
+  let num=0;const rows=S.L.map(o=>glRow(g,o,++num)).join("");
+  return `<div class="note${editing?"":" locked"}${g.done?" gdn":""}" data-gid="${g.id}">
+   <div class="nhead"><button type="button" class="ghost" data-gtoggle aria-label="Collapse or expand this task">${open?"▾":"▸"}</button><input type="checkbox" class="gdone" ${g.done?"checked":""} title="Tick when this task is done" aria-label="Done"><input class="gt" value="${esc(g.title)}" placeholder="Untitled task: type a title" aria-label="Task title"><button type="button" class="${editing?"":"ghost"}" data-gedit title="${editing?"Lock this task again":"Edit this task and its notes"}">${editing?"Done editing":"Edit"}</button><button type="button" class="ghost" data-gdel title="Delete this task permanently">Delete</button></div>
+   ${summary}
+   ${weekBox}${kidsHtml}
+   ${acts}${panel}
+   <div class="nbody"${open?"":" hidden"}>
+    <div class="meta"><select class="gp" aria-label="Priority">${popts(g.priority)}</select><select class="gc" aria-label="Category">${copts(g.category)}</select></div>
+    <details class="more"><summary>Task options</summary><div class="meta">
+      ${isWeek?`<span>Week of</span><input type="date" class="gwk" value="${g.period}">`:`<span>Period</span><select class="gs" aria-label="Month or year"><option value="month"${g.scope==="month"?" selected":""}>Month</option><option value="year"${g.scope==="year"?" selected":""}>Year</option></select><input type="month" class="gper" value="${g.scope==="month"?g.period:g.period+"-01"}">`}
+      </div></details>
+    <div class="tasks gnotes"><h3>Notes</h3>
+      <ul class="gl">${rows}</ul>
+      <textarea class="gladd" rows="1" placeholder="Write a note and press Enter for the next one. Make a note a task to move it to Daily Tasks." aria-label="Add a note"></textarea>
+      <div class="glbar"><button type="button" class="glsave">Save notes</button><span class="meta glstate">${S.L.length?"&#10003; Notes are saved as you go":"Nothing written yet"}</span></div>
+    </div>
+   </div></div>`;
+}
+function renderGoals(){
+  document.querySelectorAll("[data-gm]").forEach(b=>b.classList.toggle("on",b.dataset.gm===gv.mode));
+  $("#gLabel").textContent=gv.mode==="month"?MON[gv.m-1]+" "+gv.y:gv.mode==="week"?"Week of "+wkLabel(gPeriod()):String(gv.y);
+  const fa=!!(gf.q||gf.pri||gf.st||gf.date||gf.cat),per=gPeriod();
+  $("#gHead").textContent=fa?"Results across all months and years":"Tasks";
+  const pool=goals.filter(g=>(!g.moved_to||g.scope==="week")&&(fa||(g.scope===gv.mode&&g.period===per))).sort((a,b)=>a.priority-b.priority||a.id-b.id);
+  let html="";
+  pool.forEach(g=>{if(fa&&!gmatch(g))return;html+=noteHtml(g,fa);});
+  $("#gOpen").innerHTML=html||`<div class="meta">${fa?"Nothing matches these filters.":"Nothing waiting for this period. Add a task above."}</div>`;
+  $("#gMoved").innerHTML=goals.filter(g=>g.moved_to&&g.scope!=="week"&&g.scope===gv.mode&&g.period===per).sort((a,b)=>a.priority-b.priority||a.id-b.id).map(g=>{const t=tasks.find(x=>x.id==g.task_id),done=t&&t.done;
+    return `<div class="li"><span class="grow">${esc(g.title)}<div class="meta">${PN[g.priority]} · on the list for ${fmt(g.moved_to)}${done?' · <span class="okc">Done</span>':""}</div></span><button type="button" class="sec" data-gopen="${g.moved_to}">Open day</button>${done?"":`<button type="button" class="ghost" data-gundo="${g.id}">Undo move</button>`}</div>`}).join("")
+    ||'<div class="meta">No whole tasks moved yet.</div>';
+  document.querySelectorAll(".glt,.gladd").forEach(gfit);
+  lockGoals();
+}
+let toastTimer;
+function toast(msg,acts=[]){
+  const t=$("#toast");t.innerHTML="<span></span>";t.firstChild.textContent=msg;
+  acts.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{t.hidden=true;fn()};t.appendChild(b)});
+  t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},10000);
+}
+async function undoMove(id){
+  const r=await api("/api/goals/"+id+"/unschedule","POST",{});
+  toast(r.ok?"Move undone. It is back in To plan.":(r.error||"Could not undo."));await load();
+}
+const tTimers={};
+document.addEventListener("input",e=>{
+  const el=e.target;if(!el.matches(".gt"))return;
+  const id=el.closest("[data-gid]").dataset.gid;clearTimeout(tTimers[id]);
+  tTimers[id]=setTimeout(async()=>{const v=el.value.trim(),g=goals.find(x=>x.id==id);if(!v||!g||g.title===v)return;g.title=v;await api("/api/goals/"+id,"PUT",{title:v});},600);
+});
+$("#gAdd").onsubmit=async e=>{e.preventDefault();
+  await api("/api/goals","POST",{title:$("#gTitle").value,priority:+$("#gPri").value,category:$("#gCat").value,scope:gv.mode,period:gPeriod()});
+  e.target.reset();$("#gPri").value="2";await load();};
+document.querySelectorAll("[data-gm]").forEach(b=>b.onclick=()=>{gv.mode=b.dataset.gm;renderGoals()});
+const gMove=n=>{if(gv.mode==="year")gv.y+=n;else if(gv.mode==="week")gv.w=shift(gPeriod(),7*n);else{const d=new Date(gv.y,gv.m-1+n,1);gv.y=d.getFullYear();gv.m=d.getMonth()+1;}renderGoals()};
+$("#gPrev").onclick=()=>gMove(-1);$("#gNext").onclick=()=>gMove(1);
+document.addEventListener("change",async e=>{
+  const el=e.target;let body;
+  if(el.matches(".gt")){const v=el.value.trim()||"Untitled note";el.value=v;body={title:v};}
+  else if(el.matches(".gp"))body={priority:+el.value};
+  else if(el.matches(".gc"))body={category:el.value};
+  else return;
+  const w=el.closest("[data-gid]"),g=goals.find(x=>x.id==w.dataset.gid);if(g)Object.assign(g,body);
+  await api("/api/goals/"+w.dataset.gid,"PUT",body);
+  if(el.matches(".gp"))renderGoals();
+});
+$("#fq").oninput=e=>{gf.q=e.target.value.trim();renderGoals()};
+$("#fpri").onchange=e=>{gf.pri=e.target.value;renderGoals()};
+$("#fcat").onchange=e=>{gf.cat=e.target.value;renderGoals()};
+$("#fst").onchange=e=>{gf.st=e.target.value;renderGoals()};
+$("#fdate").onchange=e=>{gf.date=e.target.value;renderGoals()};
+$("#fclear").onclick=()=>{gf={q:"",pri:"",st:"",date:"",cat:""};["#fq","#fpri","#fst","#fdate","#fcat"].forEach(s=>$(s).value="");renderGoals()};
+
+const dayLink=d=>["Open day",()=>{showView("plan");select(d)}];
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-gtoggle]");if(!b)return;
+  const gid=+b.closest("[data-gid]").dataset.gid;collapsed.has(gid)?collapsed.delete(gid):collapsed.add(gid);renderGoals();
+});
+const nowStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+const gst=t=>t?` \u2039${t}\u203a`:"";
+const gnew=t=>t+gst(nowStamp());
+function lockGoals(){
+  document.querySelectorAll("#gOpen .note").forEach(n=>{
+    if(gedit.has(+n.dataset.gid))return;
+    n.querySelectorAll(".gt,.glt").forEach(i=>i.readOnly=true);
+    n.querySelectorAll(".gp,.gc,.gs,.gper,.gwk,.gladd,.glmk,.glbk,.glx,.glsave").forEach(i=>i.disabled=true);
+    const a=n.querySelector(".gladd");if(a)a.placeholder="Press Edit to add or change notes";
+  });
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-gedit]");if(!b)return;
+  const n=b.closest("[data-gid]"),gid=+n.dataset.gid,g=goals.find(x=>x.id===gid);
+  if(gedit.has(gid)){   // Done editing: keep whatever is typed in the add box, then lock again
+    const a=n.querySelector(".gladd"),v=a&&a.value.trim();
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    gedit.delete(gid);
+    if(v&&g){await gsave(g,[...glclean(glines(g)),gnew(v)],false);return;}
+  }else gedit.add(gid);
+  renderGoals();
+});
+const gget=el=>{const w=el.closest&&el.closest("[data-gid]");return w?goals.find(x=>x.id==w.dataset.gid):null};
+const gfit=el=>{el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px"};
+const glines=g=>(g.notes||"").split(/\r?\n/);
+const glclean=ls=>ls.filter((l,i,a)=>l.trim()||i<a.length-1);
+async function gsave(g,ls,focusAdd){
+  g.notes=ls.join("\n");
+  const r=await api("/api/goals/"+g.id,"PUT",{notes:g.notes});
+  if(!r.ok)toast(r.error||"Could not save the notes.");
+  renderGoals();
+  if(focusAdd){const a=document.querySelector(`[data-gid="${g.id}"] .gladd`);if(a)a.focus();}
+}
+document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches(".glt,.gladd"))gfit(e.target);});
+document.addEventListener("keydown",async e=>{
+  const el=e.target;if(!el.matches||!el.matches(".gladd,.glt")||e.key!=="Enter"||e.shiftKey)return;
+  e.preventDefault();const g=gget(el);if(!g)return;
+  if(el.matches(".glt")){el.blur();const a=el.closest("[data-gid]").querySelector(".gladd");if(a)a.focus();return;}
+  const v=el.value.trim();if(!v)return;
+  await gsave(g,[...glclean(glines(g)),gnew(v)],true);
+});
+document.addEventListener("paste",async e=>{
+  const el=e.target;if(!el.matches||!el.matches(".gladd"))return;
+  const parts=(e.clipboardData||window.clipboardData).getData("text").split(/\r?\n/).map(l=>cleanT(l)).filter(Boolean);
+  if(parts.length<2)return;e.preventDefault();const g=gget(el);if(!g)return;
+  await gsave(g,[...glclean(glines(g)),...parts.map(gnew)],true);toast(parts.length+" notes added.");
+});
+document.addEventListener("change",async e=>{
+  const el=e.target;if(!el.matches||!el.matches(".glck,.glt"))return;
+  const g=gget(el);if(!g)return;const ls=glines(g),i=+el.dataset.li,o=gparse(g).find(x=>x.i===i);if(!o)return;
+  if(el.matches(".glck"))ls[i]=mk(o.text,el.checked,o.time)+gst(o.stamp);
+  else{const v=el.value.replace(/\s*\n\s*/g," ").trim();if(!v)ls.splice(i,1);else ls[i]=(o.kind==="task"?mk(v,o.done,o.time):v)+gst(o.stamp);}
+  await gsave(g,ls,false);
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".glmk,.glbk,.glx,.glmv,.glmok,.glq,.glcl,.glsave");if(!b)return;
+  const g=gget(b);if(!g)return;const ls=glines(g),i=+b.dataset.li,o=isNaN(i)?null:gparse(g).find(x=>x.i===i);
+  if(b.matches(".glsave")){
+    const a=b.closest("[data-gid]").querySelector(".gladd"),v=a&&a.value.trim();
+    if(document.activeElement&&document.activeElement.matches&&document.activeElement.matches(".glt"))document.activeElement.blur();
+    if(v){await gsave(g,[...glclean(ls),gnew(v)],false);return toast("Notes saved.");}
+    await api("/api/goals/"+g.id,"PUT",{notes:g.notes||""});renderGoals();return toast("Notes saved.");
+  }
+  if(!o)return;
+  if(b.matches(".glmk"))ls[i]=mk(o.text,false,o.time)+gst(o.stamp);
+  else if(b.matches(".glbk"))ls[i]=o.text+gst(o.stamp);
+  else if(b.matches(".glx"))ls.splice(i,1);
+  else if(b.matches(".glmv")){gmv.add(g.id+":"+i);return renderGoals();}
+  else if(b.matches(".glcl")){gmv.delete(g.id+":"+i);return renderGoals();}
+  else{   // move this one note, now a task, to Daily Tasks
+    const day=b.matches(".glq")?(b.dataset.q==="tom"?shift(today(),1):today()):b.closest("li").querySelector(".glmd").value;
+    if(!day)return toast("Pick a date first.");
+    const r=await api("/api/tasks","POST",{title:o.text,notes:"",day,priority:g.priority===1?1:0,category:g.category||"",freq:""});
+    if(!r.ok)return toast(r.error||"Could not move it.");
+    gmv.delete(g.id+":"+i);ls[i]=`${o.text} \u279c Daily Tasks ${day}`+gst(o.stamp);
+    await gsave(g,ls,false);await load();toast(`"${o.text}" moved to Daily Tasks on ${fmt(day)}.`,[dayLink(day)]);return;
+  }
+  await gsave(g,ls,false);
+});
+document.addEventListener("change",async e=>{const el=e.target;
+  if(el.matches(".gs,.gper")){const w=el.closest("[data-gid]"),sc=w.querySelector(".gs").value,pv=w.querySelector(".gper").value;if(!pv)return;
+    await api("/api/goals/"+w.dataset.gid,"PUT",{scope:sc,period:sc==="month"?pv:pv.slice(0,4)});await load();
+    toast("Note moved to "+(sc==="month"?MON[+pv.slice(5)-1]+" "+pv.slice(0,4):pv.slice(0,4))+".");}
+});
+// planner: drag a task onto a calendar day to reschedule it
+let dragId=null;
+document.addEventListener("dragstart",e=>{const g=e.target.closest&&e.target.closest("[data-grab]");if(!g)return;dragId=g.closest("[data-id]").dataset.id;e.dataTransfer.setData("text/plain",dragId);e.dataTransfer.effectAllowed="move";});
+document.addEventListener("dragover",e=>{if(dragId&&e.target.closest&&e.target.closest(".cell"))e.preventDefault();});
+document.addEventListener("drop",async e=>{
+  const c=e.target.closest&&e.target.closest(".cell");if(!dragId||!c)return;e.preventDefault();
+  const id=dragId;dragId=null;const t=tasks.find(x=>x.id==id);if(!t||t.day===c.dataset.day)return;const old=t.day;
+  await api("/api/tasks/"+id,"PUT",{day:c.dataset.day});await load();
+  toast(`Rescheduled to ${fmt(c.dataset.day)}.`,[["Undo",async()=>{await api("/api/tasks/"+id,"PUT",{day:old});await load();}]]);
+});
+document.addEventListener("dragend",()=>{dragId=null});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-gpanel]");if(!b)return;
+  const gid=+b.closest("[data-gid]").dataset.gid,k=b.dataset.gpanel;gpanel[gid]=(k==="close"||gpanel[gid]===k)?undefined:k;renderGoals();
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-dedit],[data-ddel],[data-dsave],[data-dclose]");if(!b)return;
+  const D=b.dataset;
+  if(D.dedit){const id=+D.dedit;dedit.has(id)?dedit.delete(id):dedit.add(id);return renderDay();}
+  if(D.dclose){dedit.delete(+D.dclose);return renderDay();}
+  if(D.dsave){
+    const id=+D.dsave,row=b.closest("[data-id]"),q=s=>row.querySelector(s),t=tasks.find(x=>x.id===id);
+    if(!q(".de-title").value.trim())return toast("A task needs a title.");
+    if(!q(".de-day").value)return toast("Pick a date.");
+    const dd=wdRead(q(".de-days"));if(q(".de-rep").value==="days"&&!dd.length)return toast("Choose at least one day of the week.");
+    const r=await api("/api/tasks/"+id,"PUT",{title:q(".de-title").value.trim(),day:q(".de-day").value,time:q(".de-time").value,category:q(".de-cat").value,priority:+q(".de-pri").value,notes:q(".de-notes").value,repeat:q(".de-rep").value,weekdays:dd});
+    if(!r.ok)return toast(r.error||"Could not save.");
+    const moved=t&&q(".de-day").value!==t.day,nd=q(".de-day").value,was=(repeats.find(x=>x.id===(t&&t.series_id))||{}).freq||"",now=q(".de-rep").value;
+    const RL={daily:"every day",weekly:"every week",monthly:"every month",days:"on "+dd.map(n=>DN[n]).join(", ")};dedit.delete(id);await load();
+    return toast("Task updated."+(moved?` It is now on ${fmt(nd)}.`:"")+((now!==was||now==="days")?(now?` It now repeats ${RL[now]}.`:" It no longer repeats."):""),moved?[["Open day",()=>select(nd)]]:[]);
+  }
+  if(D.ddel){
+    const id=+D.ddel,t=tasks.find(x=>x.id===id);if(!t)return;
+    const linked=t.note_task_id&&ntasks.some(x=>x.id==t.note_task_id&&x.task_id==t.id);
+    if(!confirm(`Delete "${t.title}" permanently?\n\nThis cannot be undone.`+(linked?"\nIt came from your Notes, so it will go back to its note.":"")+"\n\nTo keep it safely, use Archive instead."))return;
+    const r=await api("/api/tasks/"+id+"?forever=1","DELETE");dedit.delete(id);await load();
+    toast(r.ok?"Task deleted permanently.":(r.error||"Could not delete."));
+  }
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-bgo],[data-wsend],[data-gopenp]");if(!b)return;
+  const w=b.closest("[data-gid]"),gid=+w.dataset.gid,g=goals.find(x=>x.id===gid);if(!g)return;
+  if(b.dataset.gopenp){const[s,p]=b.dataset.gopenp.split("|");return openPeriod(s,p);}
+  if(b.dataset.wsend!==undefined){
+    const day=w.querySelector(".wd").value,had=!!g.moved_to;if(!day)return toast("Pick a day first.");
+    const r=await api(`/api/goals/${gid}/schedule`,"POST",{day});if(!r.ok)return toast(r.error||"Could not send it.");
+    await load();return toast(`"${g.title}" ${had?"moved to":"is in Daily Tasks on"} ${fmt(day)}. It moves forward each week until you tick Done.`,[...(had?[]:[["Undo",()=>undoMove(gid)]]),dayLink(day)]);
+  }
+  const L=gparse(g),items=[...w.querySelectorAll(".bck:checked")].map(c=>(L.find(o=>o.i===+c.dataset.i)||{}).text).filter(Boolean),nv=w.querySelector(".bnew").value.trim();if(nv)items.push(nv);
+  if(!items.length)return toast("Tick a note or type a task first.");
+  const per=w.querySelector(".bper").value,r=await api(`/api/goals/${gid}/break`,"POST",{items,period:per});
+  if(!r.ok)return toast(r.error||"Could not break it down.");
+  await load();
+  const where=r.scope==="month"?MON[+per.slice(5)-1]+" "+per.slice(0,4):"the week of "+wkLabel(per),nm=r.created.length;
+  toast(nm?`${nm} ${r.scope==="month"?"monthly":"weekly"} task${nm===1?"":"s"} created in ${where}`+(r.skipped?`; ${r.skipped} skipped (already there).`:"."):`Nothing created: ${r.skipped} already there.`,
+    nm?[["Undo",async()=>{for(const id of r.created)await api("/api/goals/"+id,"DELETE");await load();toast("Undone.");}],["Open",()=>openPeriod(r.scope,per)]]:[]);
+});
+document.addEventListener("change",async e=>{const el=e.target;
+  if(el.matches(".gdone,.gdone-k")){
+    const id=el.dataset.kid||el.closest("[data-gid]").dataset.gid,r=await api("/api/goals/"+id,"PUT",{done:el.checked?1:0});
+    if(!r.ok)toast(r.error||"Could not update.");await load();
+    return toast(el.checked?"Marked done. It stops moving forward.":"Re-opened.");
+  }
+  if(el.matches(".gwk")){if(!el.value)return;const id=el.closest("[data-gid]").dataset.gid;await api("/api/goals/"+id,"PUT",{scope:"week",period:el.value});await load();return toast("Moved to the week of "+wkLabel(mondayOf(el.value))+".");}
+});
+function showLock(){$("#lockscreen").hidden=false;setTimeout(()=>$("#pin").focus(),50);}
+$("#unlock").onsubmit=async e=>{e.preventDefault();const r=await api("/api/login","POST",{pin:$("#pin").value});
+  if(r.ok){$("#pin").value="";$("#lockMsg").textContent="";$("#lockscreen").hidden=true;load();lastAct=0;bump();}else $("#lockMsg").textContent=r.error||"Wrong PIN";};
+let IDLE=120000,idleT=null,lastAct=Date.now();
+function lockNow(){clearTimeout(idleT);idleT=null;tasks=[];dayNotes={};goals=[];ntasks=[];repeats=[];repeatsAll=[];
+  render();renderGoals();renderReview();renderManage();showLock();}
+async function autoLock(){if(!pinOn||!$("#lockscreen").hidden)return;await api("/api/logout","POST");lockNow();}
+function bump(){
+  if(idleT&&Date.now()-lastAct<1000)return;
+  lastAct=Date.now();clearTimeout(idleT);idleT=null;
+  if(pinOn&&$("#lockscreen").hidden)idleT=setTimeout(autoLock,IDLE);
+}
+["mousemove","mousedown","keydown","touchstart","scroll","click","input"].forEach(ev=>document.addEventListener(ev,bump,{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pinOn&&Date.now()-lastAct>=IDLE)autoLock();});
+window.addEventListener("pageshow",e=>{if(e.persisted&&pinOn)api("/api/logout","POST").then(lockNow);});
+api("/api/status").then(s=>{
+  $("#verLine").textContent="Version "+(s.version||"");
+  if(s.email===false)warn("Reminders are not set up yet. Open Manage > Reminders & email to turn them on.");
+  if(s.network&&!s.pin)warn('Sharing is on but no PIN is set, so anyone on your Wi-Fi can open this. Set a PIN in Manage.');
+  isWeb=!!s.web;
+  if(s.web){   // online: no Mac, no Wi-Fi sharing; the PIN is always on
+    const o=$('#suMethod option[value="mail_app"]');if(o)o.remove();
+    [$("#suMac"),$("#suNet")].forEach(x=>{const l=x&&x.closest("label");if(l)l.hidden=true;});}
+  pinOn=!!s.pin;renderPin();
+  if(s.pin){api("/api/logout","POST").then(showLock);}else{load();}   // a refresh always starts locked
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-mnext],[data-mleave],[data-mlall]");if(!b)return;
+  const one=b.dataset.mnext||b.dataset.mleave,pick=one?tasks.filter(t=>t.id==one):live().filter(t=>t.day===sel&&missedOpen(t)&&(!catFilter||t.category===catFilter));
+  if(!pick.length)return;
+  const move=b.dataset.mnext!==undefined,orig=pick.map(t=>[t.id,t.day]);
+  for(const t of pick)await api("/api/tasks/"+t.id,"PUT",move?{day:nextDayOf(t)}:{missed_choice:"left"});
+  await load();
+  toast(move?`${pick.length} task${pick.length===1?"":"s"} moved to the next day.`:`${pick.length} task${pick.length===1?"":"s"} left as missed.`,
+    move?[["Undo",async()=>{for(const[id,d]of orig)await api("/api/tasks/"+id,"PUT",{day:d});await load();toast("Moved back.");}],["Open day",()=>select(nextDayOf(pick[0]))]]:[]);
+});
+const whyT={};
+document.addEventListener("input",e=>{
+  const el=e.target;if(!el.matches||!el.matches(".mwhy"))return;
+  const id=el.dataset.mwhy,st=el.nextElementSibling;clearTimeout(whyT[id]);if(st)st.textContent="Typing…";
+  whyT[id]=setTimeout(async()=>{const t=tasks.find(x=>x.id==id);if(t)t.missed_reason=el.value;
+    const r=await api("/api/tasks/"+id,"PUT",{missed_reason:el.value});if(st)st.textContent=r.ok?"Saved":"Could not save";},700);
+});
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-mtoggle]");if(!el)return;
+  const t=tasks.find(x=>x.id==el.dataset.mtoggle);if(!t)return;
+  if(t.done)return toast("It is already done.");
+  if(t.missed_by==="manual"){await api("/api/tasks/"+t.id,"PUT",{missed_mark:"clear"});await load();return toast("Missed mark removed.");}
+  if(t.missed||t.day<today())return toast("This one was marked automatically when its day ended. Use Move to next day or Leave as missed.");
+  if(t.day>today())return toast("Only a task slated for today or an earlier day can be marked as missed.");
+  await api("/api/tasks/"+t.id,"PUT",{missed_mark:"manual"});await load();toast("Marked as missed. Choose what to do with it under its title.");
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-mtoggle]")){e.preventDefault();e.target.click();}});
+(function midnight(){const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1)-n;
+  setTimeout(async()=>{await load();midnight();},ms+500);})();
+setInterval(()=>{const a=document.activeElement;if(!a||!["TEXTAREA","INPUT","SELECT"].includes(a.tagName))load()},60000);
+</script>
+</body>
+</html>

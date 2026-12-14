@@ -1,0 +1,18 @@
+# Your data and secrets never go on GitHub.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+config.json
+config.json.*
+secret.key
+backups/
+*.log
+*.lock
+
+# made by cPanel / Python
+tmp/
+public/
+__pycache__/
+*.pyc
+.DS_Store
